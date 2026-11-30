@@ -220,7 +220,7 @@
                         </div>
                         <div class="form-group full-width">
                             <label>PAYMENT METHOD<span class="req-star">*</span></label>
-                            <select id="paymentMethod" class="form-select" onchange="renderPayoutFields()" required style="text-transform: uppercase;">
+                            <select id="paymentMethod" class="form-select" required style="text-transform: uppercase;">
                                 <option value="">SELECT METHOD</option>
                                 <option value="bKash">BKASH</option>
                                 <option value="Nagad">NAGAD</option>
@@ -276,16 +276,16 @@
                     <button type="button" class="btn-gold" style="padding: 12px; font-size: 0.74rem;" onclick="generateAffiliateLink('https://rorraxy.com/bs', 20)">MASTER LINK</button>
                 </div>
                 <div class="promote-card shimmer-surface">
-                    <h3>RETAIL STORE (13%)</h3>
+                    <h3>RETAIL STORE (7%)</h3>
                     <p>General retail products, fashion, and daily essentials.</p>
                     <a href="https://rorraxy.com" target="_blank" class="btn-secondary" style="padding: 12px; font-size: 0.74rem; text-decoration: none; justify-content: center;"><i class="fa-solid fa-house"></i> VISIT HOME</a>
-                    <button type="button" class="btn-gold" style="padding: 12px; font-size: 0.74rem;" onclick="generateAffiliateLink('https://rorraxy.com', 13)">MASTER LINK</button>
+                    <button type="button" class="btn-gold" style="padding: 12px; font-size: 0.74rem;" onclick="generateAffiliateLink('https://rorraxy.com', 7)">MASTER LINK</button>
                 </div>
                 <div class="promote-card shimmer-surface">
-                    <h3>WHOLESALE STORE (3%)</h3>
+                    <h3>WHOLESALE STORE (2%)</h3>
                     <p>Bulk wholesale purchases and enterprise distribution.</p>
                     <a href="https://rorraxy.com/wholesale" target="_blank" class="btn-secondary" style="padding: 12px; font-size: 0.74rem; text-decoration: none; justify-content: center;"><i class="fa-solid fa-house"></i> VISIT HOME</a>
-                    <button type="button" class="btn-gold" style="padding: 12px; font-size: 0.74rem;" onclick="generateAffiliateLink('https://rorraxy.com/wholesale', 3)">MASTER LINK</button>
+                    <button type="button" class="btn-gold" style="padding: 12px; font-size: 0.74rem;" onclick="generateAffiliateLink('https://rorraxy.com/wholesale', 2)">MASTER LINK</button>
                 </div>
             </div>
             <div id="promoteResultCard" class="info-card shimmer-surface" style="display: none; text-align: center;">
@@ -581,6 +581,16 @@
                 currentUniqueId = localStorage.getItem('rorraxy_unique_aff_id') || currentUniqueId;
                 if (currentUniqueId) document.getElementById('uniqueIdBadge').innerText = `ID: ${currentUniqueId}`;
                 loadDashboardStats();
+            } else if (tabName === 'payout') {
+                loadDashboardStats();
+                const savedMethod = document.getElementById('paymentMethod').value;
+                const savedAcc = document.getElementById('accountDetails').value;
+                if (savedMethod) {
+                    document.getElementById('payoutMethod').value = savedMethod;
+                    renderPayoutFields();
+                    const accInput = document.getElementById('payoutAccNum');
+                    if (accInput && savedAcc) accInput.value = savedAcc;
+                }
             } else if (tabName === 'reports') {
                 loadReports();
             }
@@ -649,7 +659,12 @@
         function copyAffiliateLink() {
             const input = document.getElementById('generatedLinkOutput');
             input.select();
-            navigator.clipboard.writeText(input.value);
+            input.setSelectionRange(0, 99999);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(input.value).catch(() => document.execCommand('copy'));
+            } else {
+                document.execCommand('copy');
+            }
             showCustomNotify("MASTER LINK COPIED TO CLIPBOARD!", true);
         }
 
