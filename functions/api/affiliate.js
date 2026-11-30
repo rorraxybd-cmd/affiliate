@@ -12,6 +12,18 @@ export async function onRequest(context) {
     return new Response(null, { headers: corsHeaders });
   }
 
+  // Commission Policy:
+  // Retail: 7% Affiliate Commission (Platform: 8%, Total Seller Fee: 15%)
+  // Wholesale: 2% Affiliate Commission (Platform: 5%, Total Seller Fee: 7%)
+  const COMMISSION_POLICY = {
+    retail_affiliate_rate: 7,
+    retail_platform_rate: 8,
+    retail_total_seller_fee: 15,
+    wholesale_affiliate_rate: 2,
+    wholesale_platform_rate: 5,
+    wholesale_total_seller_fee: 7
+  };
+
   try {
     const action = url.searchParams.get("action");
 
@@ -78,7 +90,8 @@ export async function onRequest(context) {
         success: true,
         message: "Magic verification code recorded successfully",
         unique_affiliate_id: generatedUniqueId,
-        is_existing: !!existingRecord && !!existingRecord.first_name
+        is_existing: !!existingRecord && !!existingRecord.first_name,
+        commission_rates: COMMISSION_POLICY
       }), { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
@@ -116,7 +129,8 @@ export async function onRequest(context) {
         message: "Magic code and IP verified",
         unique_affiliate_id: record?.unique_affiliate_id,
         is_complete: !!isComplete,
-        user_data: record || null
+        user_data: record || null,
+        commission_rates: COMMISSION_POLICY
       }), { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
@@ -142,7 +156,11 @@ export async function onRequest(context) {
         data.account_details || "", now, email
       ).run();
 
-      return new Response(JSON.stringify({ success: true, message: "Affiliate info updated successfully" }), {
+      return new Response(JSON.stringify({
+        success: true,
+        message: "Affiliate info updated successfully",
+        commission_rates: COMMISSION_POLICY
+      }), {
         status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" }
       });
     }
@@ -160,7 +178,11 @@ export async function onRequest(context) {
         SELECT * FROM rorraxy_affiliates_master WHERE email = ? OR unique_affiliate_id = ?
       `).bind(queryParam, queryParam).all();
 
-      return new Response(JSON.stringify({ success: true, data: info.results }), {
+      return new Response(JSON.stringify({
+        success: true,
+        data: info.results,
+        commission_rates: COMMISSION_POLICY
+      }), {
         status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" }
       });
     }
@@ -173,12 +195,15 @@ export async function onRequest(context) {
         FROM rorraxy_affiliates_master WHERE email = ? OR unique_affiliate_id = ?
       `).bind(affiliateId, affiliateId).all();
 
-      return new Response(JSON.stringify({ success: true, data: stats.results }), {
+      return new Response(JSON.stringify({
+        success: true,
+        data: stats.results,
+        commission_rates: COMMISSION_POLICY
+      }), {
         status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" }
       });
     }
 
-    // ✅ রিপোর্ট পেজের জন্য নতুন কনভার্সন লজিক
     if (action === "conversion" && request.method === "GET") {
       const affiliateId = (url.searchParams.get("affiliate_id") || "").toLowerCase().trim();
 
@@ -190,7 +215,11 @@ export async function onRequest(context) {
         ORDER BY created_at DESC LIMIT 50
       `).bind(affiliateId).all();
 
-      return new Response(JSON.stringify({ success: true, data: conversions.results }), {
+      return new Response(JSON.stringify({
+        success: true,
+        data: conversions.results,
+        commission_rates: COMMISSION_POLICY
+      }), {
         status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" }
       });
     }
@@ -215,8 +244,11 @@ export async function onRequest(context) {
       }
     }
 
-    return new Response(JSON.stringify({ message: "rorraxy Master Affiliate API Active" }), {
-      status: 200, headers: corsHeaders
+    return new Response(JSON.stringify({
+      message: "rorraxy Master Affiliate API Active",
+      commission_rates: COMMISSION_POLICY
+    }), {
+      status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" }
     });
   } catch (err) {
     return new Response(JSON.stringify({ success: false, error: err.message }), {
