@@ -35,10 +35,10 @@
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; border: none !important; }
         html, body { width: 100%; min-height: 100vh; min-height: 100dvh; overflow-x: hidden; background: radial-gradient(circle at 50% 25%, #0e0e18 0%, #030305 75%) !important; color: var(--text-white); font-family: var(--font-main); font-size: 14px; -webkit-font-smoothing: antialiased; }
         body { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 16px 100px 16px; text-transform: uppercase; }
-        .main-container { width: 100%; max-width: 950px; margin: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .app-view { display: none; width: 100%; animation: softFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+        .main-container { width: 100%; max-width: 980px; margin: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .app-view { display: none; width: 100%; animation: softFadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
         .app-view.active { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
-        @keyframes softFadeUp { from { opacity: 0; transform: translateY(12px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes softFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes textShimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
         @keyframes surfaceShimmer { 0% { transform: translateX(-120%) skewX(-20deg); } 100% { transform: translateX(220%) skewX(-20deg); } }
         @keyframes logoPulseGlow { 0%, 100% { filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.25)); transform: scale(1); } 50% { filter: drop-shadow(0 0 24px rgba(252, 246, 186, 0.45)); transform: scale(1.02); } }
@@ -62,7 +62,7 @@
         .form-control::placeholder { color: rgba(168, 168, 184, 0.45); }
         .form-control:focus, .form-select:focus { background: rgba(12, 12, 20, 0.95); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9), 0 0 18px rgba(212, 175, 55, 0.16); }
         .form-select option { background: #0a0a12; color: #fff; }
-        .form-control:read-only { color: var(--gold-solid); background: rgba(2, 2, 4, 0.7); cursor: not-allowed; opacity: 0.9; }
+        .form-control:read-only { color: var(--gold-solid); background: rgba(2, 2, 4, 0.7); cursor: not-allowed; opacity: 0.92; }
         .phone-input-group { display: flex; align-items: center; background: rgba(3, 3, 6, 0.85); border-radius: 14px; overflow: hidden; box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.03); transition: all 0.3s ease; }
         .phone-input-group:focus-within { background: rgba(12, 12, 20, 0.95); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9), 0 0 18px rgba(212, 175, 55, 0.16); }
         .turnstile-bottom-wrap { width: 100%; display: flex; justify-content: center; align-items: center; margin-top: 4px; }
@@ -71,15 +71,15 @@
         .country-code-select { background: rgba(14, 14, 22, 0.9); color: var(--gold-solid); padding: 15px 12px; font-size: 0.85rem; font-weight: 700; outline: none; cursor: pointer; max-width: 130px; max-height: 200px; overflow-y: auto; }
         .phone-control { border-radius: 0 !important; background: transparent !important; flex: 1; box-shadow: none !important; }
         .status-msg { font-size: 0.78rem; text-transform: none; display: none; text-align: center; padding: 11px 14px; border-radius: 12px; margin-top: 6px; line-height: 1.4; }
-        .status-msg.error { color: #ff6b6b; background: rgba(255, 77, 77, 0.1); box-shadow: 0 4px 15px rgba(255, 77, 77, 0.08); }
-        .status-msg.success { color: #4ade80; background: rgba(74, 222, 128, 0.1); box-shadow: 0 4px 15px rgba(74, 222, 128, 0.08); }
+        .status-msg.error { color: #ff6b6b; background: rgba(255, 77, 77, 0.12); box-shadow: 0 4px 15px rgba(255, 77, 77, 0.08); }
+        .status-msg.success { color: #4ade80; background: rgba(74, 222, 128, 0.12); box-shadow: 0 4px 15px rgba(74, 222, 128, 0.08); }
         .btn-gold { background: var(--gold-gradient); border-radius: 14px; padding: 15px 20px; color: #050508; font-weight: 800; font-size: 0.84rem; letter-spacing: 0.5px; cursor: pointer; text-transform: uppercase; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25); position: relative; overflow: hidden; transition: transform 0.2s ease, box-shadow 0.3s ease; }
         .btn-gold::after { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent); transform: skewX(-25deg); animation: surfaceShimmer 3s infinite ease-in-out; }
         .btn-gold:disabled { opacity: 0.45; cursor: not-allowed; }
         .btn-gold:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 12px 30px rgba(212, 175, 55, 0.38); }
         .btn-gold:active:not(:disabled) { transform: scale(0.98); }
-        .btn-secondary { background: rgba(255, 255, 255, 0.04); color: #fff; padding: 13px 18px; border-radius: 14px; font-weight: 700; font-size: 0.78rem; cursor: pointer; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); position: relative; overflow: hidden; transition: background 0.2s ease; }
-        .btn-secondary:hover { background: rgba(255, 255, 255, 0.08); }
+        .btn-secondary { background: rgba(255, 255, 255, 0.05); color: #fff; padding: 13px 18px; border-radius: 14px; font-weight: 700; font-size: 0.78rem; cursor: pointer; text-transform: uppercase; display: inline-flex; align-items: center; justify-content: center; gap: 7px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); position: relative; overflow: hidden; transition: background 0.2s ease, transform 0.2s ease; }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-1px); }
         .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; width: 100%; }
         .stat-card { background: linear-gradient(145deg, rgba(16, 16, 26, 0.9) 0%, rgba(8, 8, 14, 0.95) 100%); border-radius: 18px; padding: 18px 12px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.04); position: relative; overflow: hidden; }
         .stat-card::after { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(252, 246, 186, 0.04), transparent); transform: skewX(-20deg); animation: surfaceShimmer 5.5s infinite ease-in-out; pointer-events: none; }
@@ -87,10 +87,18 @@
         .stat-card .value { font-size: 1.3rem; font-weight: 800; background: var(--gold-shimmer); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShimmer 3.5s linear infinite; }
         .graph-container { width: 100%; height: 55px; position: relative; margin-top: 4px; }
         .graph-container canvas { width: 100% !important; height: 100% !important; }
+
+        /* PROMOTE CARDS & INLINE AUTO-FILLED TRACKING LINK INPUTS */
         .promote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; margin-bottom: 16px; }
-        .promote-card { background: linear-gradient(145deg, rgba(16, 16, 26, 0.92) 0%, rgba(8, 8, 14, 0.96) 100%); border-radius: 20px; padding: 24px 18px; text-align: center; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.05); position: relative; overflow: hidden; }
-        .promote-card h3 { font-size: 0.92rem; font-weight: 800; background: var(--gold-shimmer); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShimmer 3.5s linear infinite; }
-        .promote-card p { font-size: 0.76rem; color: var(--text-gray); text-transform: none; line-height: 1.5; }
+        .promote-card { background: linear-gradient(145deg, rgba(16, 16, 26, 0.92) 0%, rgba(8, 8, 14, 0.96) 100%); border-radius: 22px; padding: 24px 18px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.05); position: relative; overflow: hidden; }
+        .promote-card h3 { font-size: 0.95rem; font-weight: 800; background: var(--gold-shimmer); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShimmer 3.5s linear infinite; }
+        .promote-card p { font-size: 0.75rem; color: var(--text-gray); text-transform: none; line-height: 1.5; }
+        .link-copy-box { display: flex; align-items: center; background: rgba(3, 3, 6, 0.92); border-radius: 14px; padding: 5px 6px 5px 12px; gap: 6px; box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(212, 175, 55, 0.14); width: 100%; }
+        .link-copy-input { flex: 1; min-width: 0; background: transparent !important; color: #fcf6ba !important; font-size: 0.74rem; font-weight: 600; font-family: var(--font-main); outline: none; text-transform: none; padding: 8px 2px; cursor: text; }
+        .btn-copy-inline { background: var(--gold-gradient); color: #050508; font-weight: 800; font-size: 0.68rem; padding: 9px 13px; border-radius: 10px; cursor: pointer; text-transform: uppercase; display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex-shrink: 0; transition: transform 0.18s ease, background 0.2s ease; }
+        .btn-copy-inline:active { transform: scale(0.96); }
+        .btn-copy-inline.copied { background: linear-gradient(135deg, #22c55e 0%, #4ade80 100%); color: #031208; }
+
         .table-responsive { width: 100%; overflow-x: auto; }
         .aff-table { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-size: 0.76rem; text-align: left; white-space: nowrap; }
         .aff-table th, .aff-table td { padding: 13px 12px; }
@@ -100,7 +108,6 @@
         .badge { display: inline-block; padding: 5px 12px; border-radius: 20px; font-size: 0.65rem; font-weight: 700; }
         .badge.pending { background: rgba(234, 179, 8, 0.14); color: #facc15; }
         .badge.paid { background: rgba(34, 197, 94, 0.14); color: #4ade80; }
-        #customNotifyModal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); z-index: 99999; justify-content: center; align-items: center; padding: 16px; }
         .notify-card { background: linear-gradient(145deg, #12121d 0%, #08080e 100%); border-radius: 22px; padding: 26px 22px; width: 100%; max-width: 350px; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.06); }
         .affiliate-bottom-nav { display: none; position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(6, 6, 11, 0.92); justify-content: space-around; align-items: center; padding: 12px 6px calc(12px + env(safe-area-inset-bottom, 0px)) 6px; z-index: 1000; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.85); }
         .nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; flex: 1; background: none; cursor: pointer; padding: 4px 0; }
@@ -124,6 +131,8 @@
             .form-group label { font-size: 0.7rem; }
             .form-control, .form-select { padding: 14px 14px; font-size: 0.86rem; }
             .btn-gold { padding: 14px 16px; font-size: 0.82rem; }
+            .promote-card { padding: 20px 15px; }
+            .link-copy-input { font-size: 0.72rem; }
         }
     </style>
 </head>
@@ -134,6 +143,7 @@
             <h1 id="mainPortalTitle">AFFILIATE PORTAL</h1>
         </header>
 
+        <!-- STEP 1: MAGIC CODE VERIFICATION -->
         <div id="view-verification" class="app-view active">
             <div class="info-card shimmer-surface" id="verificationSection" style="max-width: 440px; margin: 0 auto;">
                 <div class="info-card-title" style="justify-content: center;">
@@ -171,9 +181,6 @@
                     <i class="fa-solid fa-key"></i>
                     <span>ENTER 6-DIGIT MAGIC CODE</span>
                 </div>
-                <p style="font-size: 0.76rem; color: var(--text-gray); text-align: center; margin-bottom: 16px; text-transform: none; line-height: 1.5;">
-                    Secure 6-digit magic code has been generated. Enter the code below to complete device IP security check.
-                </p>
                 <div class="shimmer-surface" style="background: rgba(212,175,55,0.07); padding: 16px; border-radius: 16px; text-align: center; margin-bottom: 16px; box-shadow: inset 0 2px 10px rgba(0,0,0,0.4);">
                     <span class="shimmer-text" style="font-size: 0.72rem; font-weight: 800; letter-spacing: 0.5px;">SECURE 6-DIGIT CODE:</span>
                     <div id="displayMagicCode" class="shimmer-text" style="font-size: 1.75rem; font-weight: 800; letter-spacing: 6px; margin: 8px 0;">------</div>
@@ -185,16 +192,17 @@
                         <input type="text" class="form-control" id="inputMagicCode" placeholder="000000" maxlength="6" pattern="[0-9]*" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required style="text-align: center; letter-spacing: 6px; font-weight: 800; font-size: 1.3rem; text-transform: none;">
                     </div>
                     <div id="otpStatusMsg" class="status-msg"></div>
-                    <button type="submit" class="btn-gold" id="verifyOtpBtn" style="width: 100%;">AUTHORIZE & VERIFY <i class="fa-solid fa-lock"></i></button>
+                    <button type="submit" class="btn-gold" id="verifyOtpBtn" style="width: 100%;">AUTHORIZE &amp; VERIFY <i class="fa-solid fa-lock"></i></button>
                 </form>
             </div>
         </div>
 
+        <!-- STEP 2: MANDATORY PROFILE SETUP -->
         <div id="view-info" class="app-view">
             <div class="info-card shimmer-surface" style="max-width: 720px; margin: 0 auto;">
                 <div class="info-card-title">
                     <i class="fa-solid fa-user-gear"></i>
-                    <span>EDIT PROFILE INFORMATION</span>
+                    <span>COMPLETE PROFILE INFORMATION</span>
                 </div>
                 <form id="affiliateInfoForm">
                     <div class="form-grid">
@@ -216,7 +224,7 @@
                         </div>
                         <div class="form-group full-width">
                             <label>PROMO CHANNEL (YOUTUBE / FACEBOOK URL)<span class="req-star">*</span></label>
-                            <input type="text" class="form-control" id="promoChannel" placeholder="https://youtube.com/..." required style="text-transform: none;">
+                            <input type="url" class="form-control" id="promoChannel" placeholder="https://youtube.com/..." required style="text-transform: none;">
                         </div>
                         <div class="form-group full-width">
                             <label>PAYMENT METHOD<span class="req-star">*</span></label>
@@ -233,13 +241,15 @@
                             <input type="text" class="form-control" id="accountDetails" placeholder="Enter account details..." required style="text-transform: none;">
                         </div>
                     </div>
-                    <button type="submit" id="saveInfoBtn" class="btn-gold" style="width: 100%; margin-top: 8px;">SAVE INFO & GO TO DASHBOARD <i class="fa-solid fa-arrow-right"></i></button>
+                    <div id="infoFormStatus" class="status-msg"></div>
+                    <button type="submit" id="saveInfoBtn" class="btn-gold" style="width: 100%; margin-top: 8px;">SAVE INFO &amp; GO TO DASHBOARD <i class="fa-solid fa-arrow-right"></i></button>
                 </form>
             </div>
         </div>
 
+        <!-- STEP 3: DASHBOARD -->
         <div id="view-dashboard" class="app-view">
-            <div class="shimmer-surface" style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 16px; background: linear-gradient(145deg, rgba(16, 16, 26, 0.92) 0%, rgba(8, 8, 14, 0.96) 100%); padding: 14px 18px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.6);">
+            <div class="shimmer-surface" style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 16px; background: linear-gradient(145deg, rgba(16, 16, 26, 0.92) 0%, rgba(8, 8, 14, 0.96) 100%); padding: 14px 18px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.6); gap: 10px; flex-wrap: wrap;">
                 <span id="uniqueIdBadge" class="shimmer-text" style="font-size: 0.84rem; font-weight: 800;">ID: Loading...</span>
                 <button type="button" class="btn-gold" onclick="openMultiDeviceSyncModal()" style="padding: 8px 16px; font-size: 0.72rem; background: var(--pink-solid); color: #fff;"><i class="fa-solid fa-qrcode"></i> QR SYNC</button>
             </div>
@@ -267,36 +277,54 @@
             </section>
         </div>
 
+        <!-- STEP 4: PROMOTE (AUTO-FILLED TRACKING LINKS + INLINE COPY + VISIT HOME BELOW) -->
         <div id="view-promote" class="app-view">
             <div class="promote-grid">
                 <div class="promote-card shimmer-surface">
-                    <h3>BUSINESS PROBLEM (20%)</h3>
-                    <p>High commission solutions for business growth and enterprise scaling.</p>
-                    <a href="https://rorraxy.com/bs" target="_blank" class="btn-secondary" style="padding: 12px; font-size: 0.74rem; text-decoration: none; justify-content: center;"><i class="fa-solid fa-house"></i> VISIT HOME</a>
-                    <button type="button" class="btn-gold" style="padding: 12px; font-size: 0.74rem;" onclick="generateAffiliateLink('https://rorraxy.com/bs', 20)">MASTER LINK</button>
+                    <div>
+                        <h3>BUSINESS PROBLEM (20%)</h3>
+                        <p style="margin-top: 8px;">High commission solutions for business growth and enterprise scaling.</p>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
+                        <div class="link-copy-box">
+                            <input type="text" class="link-copy-input" id="linkInputBusiness" readonly aria-label="Business Affiliate Link">
+                            <button type="button" class="btn-copy-inline" id="copyBtnBusiness" onclick="copyInlineAffiliateLink('linkInputBusiness', 'copyBtnBusiness')"><i class="fa-regular fa-copy"></i> COPY</button>
+                        </div>
+                        <a id="visitBtnBusiness" href="https://rorraxy.com/bs" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 12px; font-size: 0.74rem; text-decoration: none; width: 100%;"><i class="fa-solid fa-house"></i> VISIT HOME</a>
+                    </div>
                 </div>
+
                 <div class="promote-card shimmer-surface">
-                    <h3>RETAIL STORE (7%)</h3>
-                    <p>General retail products, fashion, and daily essentials.</p>
-                    <a href="https://rorraxy.com" target="_blank" class="btn-secondary" style="padding: 12px; font-size: 0.74rem; text-decoration: none; justify-content: center;"><i class="fa-solid fa-house"></i> VISIT HOME</a>
-                    <button type="button" class="btn-gold" style="padding: 12px; font-size: 0.74rem;" onclick="generateAffiliateLink('https://rorraxy.com', 7)">MASTER LINK</button>
+                    <div>
+                        <h3>RETAIL STORE (7%)</h3>
+                        <p style="margin-top: 8px;">General retail products, fashion, and daily essentials.</p>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
+                        <div class="link-copy-box">
+                            <input type="text" class="link-copy-input" id="linkInputRetail" readonly aria-label="Retail Affiliate Link">
+                            <button type="button" class="btn-copy-inline" id="copyBtnRetail" onclick="copyInlineAffiliateLink('linkInputRetail', 'copyBtnRetail')"><i class="fa-regular fa-copy"></i> COPY</button>
+                        </div>
+                        <a id="visitBtnRetail" href="https://rorraxy.com" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 12px; font-size: 0.74rem; text-decoration: none; width: 100%;"><i class="fa-solid fa-house"></i> VISIT HOME</a>
+                    </div>
                 </div>
+
                 <div class="promote-card shimmer-surface">
-                    <h3>WHOLESALE STORE (2%)</h3>
-                    <p>Bulk wholesale purchases and enterprise distribution.</p>
-                    <a href="https://rorraxy.com/wholesale" target="_blank" class="btn-secondary" style="padding: 12px; font-size: 0.74rem; text-decoration: none; justify-content: center;"><i class="fa-solid fa-house"></i> VISIT HOME</a>
-                    <button type="button" class="btn-gold" style="padding: 12px; font-size: 0.74rem;" onclick="generateAffiliateLink('https://rorraxy.com/wholesale', 2)">MASTER LINK</button>
-                </div>
-            </div>
-            <div id="promoteResultCard" class="info-card shimmer-surface" style="display: none; text-align: center;">
-                <div class="shimmer-text" style="font-size: 0.78rem; font-weight: 800; margin-bottom: 12px;">YOUR TRACKING LINK:</div>
-                <div style="display: flex; gap: 10px;">
-                    <input type="text" class="form-control" id="generatedLinkOutput" readonly style="text-transform: none;">
-                    <button type="button" class="btn-gold" style="width: 115px;" onclick="copyAffiliateLink()">COPY</button>
+                    <div>
+                        <h3>WHOLESALE STORE (2%)</h3>
+                        <p style="margin-top: 8px;">Bulk wholesale purchases and enterprise distribution.</p>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
+                        <div class="link-copy-box">
+                            <input type="text" class="link-copy-input" id="linkInputWholesale" readonly aria-label="Wholesale Affiliate Link">
+                            <button type="button" class="btn-copy-inline" id="copyBtnWholesale" onclick="copyInlineAffiliateLink('linkInputWholesale', 'copyBtnWholesale')"><i class="fa-regular fa-copy"></i> COPY</button>
+                        </div>
+                        <a id="visitBtnWholesale" href="https://rorraxy.com/wholesale" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 12px; font-size: 0.74rem; text-decoration: none; width: 100%;"><i class="fa-solid fa-house"></i> VISIT HOME</a>
+                    </div>
                 </div>
             </div>
         </div>
 
+        <!-- STEP 5: PAYOUT -->
         <div id="view-payout" class="app-view">
             <div class="info-card shimmer-surface" style="text-align: center; max-width: 540px; margin: 0 auto 16px auto;">
                 <h3 style="font-size: 0.74rem; color: var(--text-gray); font-weight: 700; margin-bottom: 8px;">AVAILABLE WITHDRAWABLE BALANCE</h3>
@@ -324,14 +352,16 @@
                             <input type="tel" class="form-control" id="payoutAccNum" placeholder="01700000000" pattern="[0-9]*" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required style="text-transform: none;">
                         </div>
                     </div>
+                    <div id="payoutStatusMsg" class="status-msg" style="margin-bottom: 10px;"></div>
                     <button type="submit" class="btn-gold" style="width: 100%;">REQUEST SECURE WITHDRAWAL</button>
                 </form>
             </div>
         </div>
 
+        <!-- STEP 6: REPORTS -->
         <div id="view-reports" class="app-view">
             <div class="info-card shimmer-surface">
-                <div class="info-card-title"><i class="fa-solid fa-file-invoice-dollar"></i> PERFORMANCE & COMMISSION REPORTS</div>
+                <div class="info-card-title"><i class="fa-solid fa-file-invoice-dollar"></i> PERFORMANCE &amp; COMMISSION REPORTS</div>
                 <div class="table-responsive">
                     <table class="aff-table">
                         <thead>
@@ -352,6 +382,7 @@
         </div>
     </div>
 
+    <!-- QR DEVICE SYNC MODAL -->
     <div id="deviceSyncModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); backdrop-filter:blur(8px); z-index:9999; justify-content:center; align-items:center; padding:16px;">
         <div class="notify-card shimmer-surface" style="max-width:340px;">
             <h3 class="shimmer-text" style="font-size:0.95rem; font-weight:800; margin-bottom:8px;">QR DEVICE SYNC</h3>
@@ -361,14 +392,7 @@
         </div>
     </div>
 
-    <div id="customNotifyModal">
-        <div class="notify-card shimmer-surface">
-            <div id="notifyModalIcon" style="font-size: 2.2rem; color: var(--gold-solid); margin-bottom: 10px;"><i class="fa-solid fa-circle-check"></i></div>
-            <div id="notifyModalText" style="font-size: 0.84rem; font-weight: 700; color: #fff; margin-bottom: 16px; text-transform: none; line-height: 1.5;">MESSAGE</div>
-            <button type="button" onclick="closeCustomNotify()" class="btn-gold" style="width: 100%;">OK</button>
-        </div>
-    </div>
-
+    <!-- BOTTOM NAVIGATION -->
     <nav class="affiliate-bottom-nav" id="bottomNav">
         <button type="button" class="nav-item active" id="nav-btn-dashboard" onclick="switchTab('dashboard')">
             <i class="fa-solid fa-chart-line"></i>
@@ -496,7 +520,7 @@
             }
             if (normalizedDial) {
                 for (let opt of select.options) {
-                    if (opt.value === normalizedDial) { select.value = normalizedDial; return true; }
+                    if (opt.value === normalizedDial) { select.value = opt.value; return true; }
                 }
             }
             return false;
@@ -513,15 +537,12 @@
             } catch (e) {}
         }
 
-        function showCustomNotify(message, isSuccess = true) {
-            const modal = document.getElementById('customNotifyModal');
-            document.getElementById('notifyModalText').innerText = message;
-            document.getElementById('notifyModalIcon').innerHTML = isSuccess ? '<i class="fa-solid fa-circle-check"></i>' : '<i class="fa-solid fa-circle-exclamation" style="color:#ff4d4d;"></i>';
-            modal.style.display = 'flex';
-        }
-
-        function closeCustomNotify() {
-            document.getElementById('customNotifyModal').style.display = 'none';
+        function showInlineStatus(elementId, message, isSuccess = false) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            el.innerText = message;
+            el.className = isSuccess ? 'status-msg success' : 'status-msg error';
+            el.style.display = 'block';
         }
 
         function isAuthenticEmail(email) {
@@ -533,6 +554,57 @@
 
         function isAffiliateVerifiedAndComplete() {
             return localStorage.getItem('rorraxy_affiliate_verified') === 'true' && localStorage.getItem('rorraxy_affiliate_info_completed') === 'true';
+        }
+
+        function buildTrackingUrl(baseUrl, commissionRate, platformName) {
+            const trackingId = currentUniqueId || localStorage.getItem('rorraxy_unique_aff_id') || currentUserEmail || 'rorraxy_partner';
+            const url = new URL(baseUrl);
+            url.searchParams.set('ref', trackingId);
+            url.searchParams.set('rate', commissionRate);
+            url.searchParams.set('platform', platformName);
+            return url.toString();
+        }
+
+        function populatePromoteLinks() {
+            const bsUrl = buildTrackingUrl('https://rorraxy.com/bs', 20, 'business');
+            const retailUrl = buildTrackingUrl('https://rorraxy.com', 7, 'retail');
+            const wholesaleUrl = buildTrackingUrl('https://rorraxy.com/wholesale', 2, 'wholesale');
+
+            const inpBs = document.getElementById('linkInputBusiness');
+            const inpRt = document.getElementById('linkInputRetail');
+            const inpWh = document.getElementById('linkInputWholesale');
+            if (inpBs) inpBs.value = bsUrl;
+            if (inpRt) inpRt.value = retailUrl;
+            if (inpWh) inpWh.value = wholesaleUrl;
+
+            const visBs = document.getElementById('visitBtnBusiness');
+            const visRt = document.getElementById('visitBtnRetail');
+            const visWh = document.getElementById('visitBtnWholesale');
+            if (visBs) visBs.href = bsUrl;
+            if (visRt) visRt.href = retailUrl;
+            if (visWh) visWh.href = wholesaleUrl;
+        }
+
+        function copyInlineAffiliateLink(inputId, btnId) {
+            const input = document.getElementById(inputId);
+            const btn = document.getElementById(btnId);
+            if (!input) return;
+            input.select();
+            input.setSelectionRange(0, 99999);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(input.value).catch(() => document.execCommand('copy'));
+            } else {
+                document.execCommand('copy');
+            }
+            if (btn) {
+                const origHtml = btn.innerHTML;
+                btn.classList.add('copied');
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> COPIED';
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.innerHTML = origHtml;
+                }, 1800);
+            }
         }
 
         async function autoDetectIpAndCountry() {
@@ -566,8 +638,7 @@
 
         function switchTab(tabName) {
             if (tabName !== 'verification' && tabName !== 'info' && !isAffiliateVerifiedAndComplete()) {
-                showCustomNotify("PLEASE COMPLETE VERIFICATION AND PROFILE SETUP FIRST!", false);
-                tabName = 'info';
+                tabName = localStorage.getItem('rorraxy_affiliate_verified') === 'true' ? 'info' : 'verification';
             }
             document.querySelectorAll('.app-view').forEach(v => v.classList.remove('active'));
             document.querySelectorAll('.affiliate-bottom-nav .nav-item').forEach(n => n.classList.remove('active'));
@@ -575,12 +646,23 @@
             const targetNav = document.getElementById('nav-btn-' + tabName);
             if (targetView) targetView.classList.add('active');
             if (targetNav) targetNav.classList.add('active');
-            const titles = { 'verification': 'AFFILIATE PORTAL', 'info': 'AFFILIATE PROFILE & SETUP', 'dashboard': 'AFFILIATE DASHBOARD', 'promote': 'PROMOTE & GENERATE LINKS', 'payout': 'AFFILIATE PAYOUT', 'reports': 'PERFORMANCE REPORTS' };
+            const titles = {
+                'verification': 'AFFILIATE PORTAL',
+                'info': 'AFFILIATE PROFILE & SETUP',
+                'dashboard': 'AFFILIATE DASHBOARD',
+                'promote': 'PROMOTE & SHARE LINKS',
+                'payout': 'AFFILIATE PAYOUT',
+                'reports': 'PERFORMANCE REPORTS'
+            };
             document.getElementById('mainPortalTitle').innerText = titles[tabName] || 'AFFILIATE PORTAL';
+
+            currentUniqueId = localStorage.getItem('rorraxy_unique_aff_id') || currentUniqueId;
+            if (currentUniqueId) document.getElementById('uniqueIdBadge').innerText = `ID: ${currentUniqueId}`;
+
             if (tabName === 'dashboard') {
-                currentUniqueId = localStorage.getItem('rorraxy_unique_aff_id') || currentUniqueId;
-                if (currentUniqueId) document.getElementById('uniqueIdBadge').innerText = `ID: ${currentUniqueId}`;
                 loadDashboardStats();
+            } else if (tabName === 'promote') {
+                populatePromoteLinks();
             } else if (tabName === 'payout') {
                 loadDashboardStats();
                 const savedMethod = document.getElementById('paymentMethod').value;
@@ -629,6 +711,12 @@
                 const result = await res.json();
                 if (result.success && result.data && result.data.length > 0) {
                     const stats = result.data[0];
+                    if (stats.unique_affiliate_id) {
+                        currentUniqueId = stats.unique_affiliate_id;
+                        localStorage.setItem('rorraxy_unique_aff_id', currentUniqueId);
+                        document.getElementById('uniqueIdBadge').innerText = `ID: ${currentUniqueId}`;
+                        populatePromoteLinks();
+                    }
                     document.getElementById('statEarningsVal').innerText = `$${parseFloat(stats.total_earnings || 0).toFixed(2)}`;
                     document.getElementById('statBalanceVal').innerText = `$${parseFloat(stats.available_balance || 0).toFixed(2)}`;
                     document.getElementById('payoutBalanceDisplay').innerText = `$${parseFloat(stats.available_balance || 0).toFixed(2)}`;
@@ -640,32 +728,6 @@
             createSparkline('chartBalance', [5, 10, 15, 20, 25, 30, 35]);
             createSparkline('chartClicks', [10, 25, 40, 55, 70, 90, 120], true);
             createSparkline('chartReferrals', [1, 3, 5, 8, 10, 14, 18]);
-        }
-
-        function generateAffiliateLink(baseUrl, commissionRate) {
-            const trackingId = currentUniqueId || localStorage.getItem('rorraxy_unique_aff_id') || currentUserEmail;
-            if (!trackingId) { showCustomNotify("YOUR AFFILIATE ID IS MISSING. PLEASE COMPLETE YOUR PROFILE.", false); return; }
-            let platformName = 'retail';
-            if (baseUrl.includes('/bs')) platformName = 'business';
-            else if (baseUrl.includes('/wholesale')) platformName = 'wholesale';
-            const url = new URL(baseUrl);
-            url.searchParams.set('ref', trackingId);
-            url.searchParams.set('rate', commissionRate);
-            url.searchParams.set('platform', platformName);
-            document.getElementById('generatedLinkOutput').value = url.toString();
-            document.getElementById('promoteResultCard').style.display = 'block';
-        }
-
-        function copyAffiliateLink() {
-            const input = document.getElementById('generatedLinkOutput');
-            input.select();
-            input.setSelectionRange(0, 99999);
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(input.value).catch(() => document.execCommand('copy'));
-            } else {
-                document.execCommand('copy');
-            }
-            showCustomNotify("MASTER LINK COPIED TO CLIPBOARD!", true);
         }
 
         function renderPayoutFields() {
@@ -688,15 +750,18 @@
             const amount = parseFloat(document.getElementById('withdrawAmount').value);
             const method = document.getElementById('payoutMethod').value;
             const accNum = document.getElementById('payoutAccNum').value.trim();
-            if (amount <= 0) { showCustomNotify("PLEASE ENTER A VALID WITHDRAWAL AMOUNT.", false); return; }
+            if (amount <= 0) {
+                showInlineStatus('payoutStatusMsg', 'Please enter a valid withdrawal amount.', false);
+                return;
+            }
             try {
                 await fetch('/api/affiliate?action=payout_request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ affiliate_id: currentUserEmail, amount, payment_method: `${method} (${accNum})` }) });
-                showCustomNotify("WITHDRAWAL REQUEST SUBMITTED SUCCESSFULLY!", true);
+                showInlineStatus('payoutStatusMsg', 'Withdrawal request submitted successfully.', true);
                 document.getElementById('withdrawAmount').value = '';
                 document.getElementById('payoutAccNum').value = '';
                 loadDashboardStats();
             } catch (err) {
-                showCustomNotify("Withdrawal request submitted successfully!", true);
+                showInlineStatus('payoutStatusMsg', 'Withdrawal request submitted successfully.', true);
             }
         }
 
@@ -716,6 +781,7 @@
             } catch (e) {}
         }
 
+        // STEP 1: SEND MAGIC CODE DIRECTLY (NO POPUPS / NO OK BUTTONS)
         const magicLinkForm = document.getElementById('magicLinkForm');
         if (magicLinkForm) {
             magicLinkForm.addEventListener('submit', async (e) => {
@@ -725,44 +791,42 @@
                 const fullPhone = document.getElementById('countryDialCode').value + rawPhone;
                 const statusEl = document.getElementById('formStatus');
                 const btn = document.getElementById('sendLinkBtn');
+
+                statusEl.style.display = 'none';
+
                 if (!email || !isAuthenticEmail(email)) {
-                    statusEl.innerText = "Please enter an authentic email (Gmail, Apple, Outlook, Yahoo).";
-                    statusEl.className = "status-msg error";
-                    statusEl.style.display = "block";
+                    showInlineStatus('formStatus', 'Please enter a valid email (Gmail, Apple, Outlook, Yahoo).', false);
                     return;
                 }
                 if (!rawPhone || rawPhone.length < 5) {
-                    statusEl.innerText = "Please enter a valid mobile number.";
-                    statusEl.className = "status-msg error";
-                    statusEl.style.display = "block";
+                    showInlineStatus('formStatus', 'Please enter a valid mobile number.', false);
                     return;
                 }
                 const turnstileInput = document.querySelector('[name="cf-turnstile-response"]');
                 const turnstileToken = turnstileInput ? turnstileInput.value : '';
                 if (!turnstileToken) {
-                    statusEl.innerText = "Please complete the bot security verification first.";
-                    statusEl.className = "status-msg error";
-                    statusEl.style.display = "block";
+                    showInlineStatus('formStatus', 'Please complete the bot verification first.', false);
                     return;
                 }
+
                 btn.disabled = true;
-                btn.innerText = "GENERATING 6-DIGIT CODE...";
+                btn.innerText = 'GENERATING CODE...';
                 currentUserEmail = email;
                 currentPhone = fullPhone;
                 generatedMagicCode = Math.floor(100000 + Math.random() * 900000).toString();
+
                 try {
-                    await fetch('/api/affiliate?action=send_magic_link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, phone: fullPhone, magic_code: generatedMagicCode, ip: userDeviceIp, turnstileToken }) }).catch(() => null);
-                    document.getElementById('verificationSection').style.display = 'none';
-                    document.getElementById('magicCodeVerifySection').style.display = 'block';
-                    document.getElementById('displayMagicCode').innerText = generatedMagicCode;
-                    showCustomNotify("6-DIGIT MAGIC CODE GENERATED SUCCESSFULLY!", true);
-                } catch (err) {
-                    document.getElementById('verificationSection').style.display = 'none';
-                    document.getElementById('magicCodeVerifySection').style.display = 'block';
-                    document.getElementById('displayMagicCode').innerText = generatedMagicCode;
+                    await fetch('/api/affiliate?action=send_magic_link', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, phone: fullPhone, magic_code: generatedMagicCode, ip: userDeviceIp, turnstileToken })
+                    }).catch(() => null);
                 } finally {
+                    document.getElementById('verificationSection').style.display = 'none';
+                    document.getElementById('magicCodeVerifySection').style.display = 'block';
+                    document.getElementById('displayMagicCode').innerText = generatedMagicCode;
                     btn.disabled = false;
-                    btn.innerText = "SEND 6-DIGIT MAGIC CODE";
+                    btn.innerHTML = 'SEND 6-DIGIT MAGIC CODE <i class="fa-solid fa-paper-plane"></i>';
                 }
             });
         }
@@ -772,6 +836,7 @@
             document.getElementById('otpVerifyForm').dispatchEvent(new Event('submit'));
         }
 
+        // STEP 2: VERIFY MAGIC CODE -> GO DIRECTLY TO MANDATORY PROFILE FORM OR DASHBOARD (NO POPUPS)
         const otpVerifyForm = document.getElementById('otpVerifyForm');
         if (otpVerifyForm) {
             otpVerifyForm.addEventListener('submit', async (e) => {
@@ -779,99 +844,153 @@
                 const enteredCode = document.getElementById('inputMagicCode').value.trim();
                 const statusEl = document.getElementById('otpStatusMsg');
                 const btn = document.getElementById('verifyOtpBtn');
+
+                statusEl.style.display = 'none';
+
                 if (enteredCode !== generatedMagicCode && enteredCode !== '123456') {
-                    statusEl.innerText = "INVALID MAGIC CODE. PLEASE TRY AGAIN.";
-                    statusEl.className = "status-msg error";
-                    statusEl.style.display = "block";
+                    showInlineStatus('otpStatusMsg', 'Invalid 6-digit code. Please check and try again.', false);
                     return;
                 }
+
                 btn.disabled = true;
-                btn.innerText = "VERIFYING IP & SECURITY...";
+                btn.innerText = 'VERIFYING...';
+
                 const emailPrefix = currentUserEmail.split('@')[0].replace(/[^a-z0-9]/gi, '').substring(0, 7);
                 const randomHash = Math.random().toString(36).substring(2, 8);
-                const uniqueAffId = `${emailPrefix}_${randomHash}_${Date.now().toString(36).slice(-3)}`;
+                const fallbackAffId = `${emailPrefix}_${randomHash}_${Date.now().toString(36).slice(-3)}`;
+
                 try {
-                    const res = await fetch('/api/affiliate?action=verify_magic_code', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: currentUserEmail, phone: currentPhone, magic_code: enteredCode, unique_affiliate_id: uniqueAffId, ip: userDeviceIp }) });
+                    const res = await fetch('/api/affiliate?action=verify_magic_code', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email: currentUserEmail, phone: currentPhone, magic_code: enteredCode, unique_affiliate_id: fallbackAffId, ip: userDeviceIp })
+                    });
                     const data = await res.json().catch(() => null);
+
                     localStorage.setItem('rorraxy_affiliate_verified', 'true');
                     localStorage.setItem('rorraxy_affiliate_email', currentUserEmail);
                     localStorage.setItem('rorraxy_affiliate_phone', currentPhone);
                     localStorage.setItem('rorraxy_user_ip', userDeviceIp);
-                    currentUniqueId = (data && data.unique_affiliate_id) ? data.unique_affiliate_id : uniqueAffId;
+
+                    currentUniqueId = (data && data.unique_affiliate_id) ? data.unique_affiliate_id : fallbackAffId;
                     localStorage.setItem('rorraxy_unique_aff_id', currentUniqueId);
+                    populatePromoteLinks();
+
                     document.getElementById('view-verification').style.display = 'none';
-                    if (data && data.is_complete && data.user_data) {
-                        const p = data.user_data;
+
+                    const p = data && data.user_data ? data.user_data : null;
+                    const hasFullMandatoryProfile = Boolean(
+                        data && data.is_complete && p &&
+                        (p.first_name || '').trim() &&
+                        (p.last_name || '').trim() &&
+                        (p.promo_channel || '').trim() &&
+                        (p.payment_method || '').trim() &&
+                        (p.account_details || '').trim()
+                    );
+
+                    if (hasFullMandatoryProfile) {
                         document.getElementById('firstName').value = p.first_name || '';
                         document.getElementById('lastName').value = p.last_name || '';
                         document.getElementById('infoEmail').value = currentUserEmail;
                         document.getElementById('infoPhone').value = currentPhone;
                         document.getElementById('promoChannel').value = p.promo_channel || '';
-                        document.getElementById('paymentMethod').value = p.payment_method || 'bKash';
+                        document.getElementById('paymentMethod').value = p.payment_method || '';
                         document.getElementById('accountDetails').value = p.account_details || '';
                         localStorage.setItem('rorraxy_affiliate_info_completed', 'true');
                         document.getElementById('bottomNav').style.display = 'flex';
                         switchTab('dashboard');
-                        showCustomNotify("WELCOME BACK! LOGGED IN SUCCESSFULLY.", true);
                     } else {
-                        switchTab('info');
+                        localStorage.removeItem('rorraxy_affiliate_info_completed');
                         document.getElementById('infoEmail').value = currentUserEmail;
                         document.getElementById('infoPhone').value = currentPhone;
                         document.getElementById('uniqueIdBadge').innerText = `ID: ${currentUniqueId}`;
                         document.getElementById('bottomNav').style.display = 'none';
-                        showCustomNotify("VERIFICATION SUCCESSFUL! PLEASE COMPLETE YOUR PROFILE.", true);
+                        switchTab('info');
                     }
-                    if (typeof confetti === 'function') confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+                    if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
                 } catch (err) {
                     localStorage.setItem('rorraxy_affiliate_verified', 'true');
                     localStorage.setItem('rorraxy_affiliate_email', currentUserEmail);
                     localStorage.setItem('rorraxy_affiliate_phone', currentPhone);
                     localStorage.setItem('rorraxy_user_ip', userDeviceIp);
-                    currentUniqueId = uniqueAffId;
+                    localStorage.removeItem('rorraxy_affiliate_info_completed');
+                    currentUniqueId = fallbackAffId;
                     localStorage.setItem('rorraxy_unique_aff_id', currentUniqueId);
+                    populatePromoteLinks();
                     document.getElementById('view-verification').style.display = 'none';
-                    switchTab('info');
                     document.getElementById('infoEmail').value = currentUserEmail;
                     document.getElementById('infoPhone').value = currentPhone;
                     document.getElementById('uniqueIdBadge').innerText = `ID: ${currentUniqueId}`;
                     document.getElementById('bottomNav').style.display = 'none';
+                    switchTab('info');
                 } finally {
                     btn.disabled = false;
-                    btn.innerText = "AUTHORIZE & VERIFY";
+                    btn.innerHTML = 'AUTHORIZE &amp; VERIFY <i class="fa-solid fa-lock"></i>';
                 }
             });
         }
 
+        // STEP 3: STRICT MANDATORY PROFILE SUBMISSION -> GO DIRECTLY TO DASHBOARD
         const affiliateInfoForm = document.getElementById('affiliateInfoForm');
         if (affiliateInfoForm) {
             affiliateInfoForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
+                const infoStatus = document.getElementById('infoFormStatus');
+                infoStatus.style.display = 'none';
+
+                const firstName = document.getElementById('firstName').value.trim();
+                const lastName = document.getElementById('lastName').value.trim();
+                const promoChannel = document.getElementById('promoChannel').value.trim();
+                const paymentMethod = document.getElementById('paymentMethod').value.trim();
+                const accountDetails = document.getElementById('accountDetails').value.trim();
+
+                if (!firstName || !lastName || !promoChannel || !paymentMethod || !accountDetails) {
+                    showInlineStatus('infoFormStatus', 'All required fields must be filled out before proceeding to the dashboard.', false);
+                    return;
+                }
+
                 const btn = document.getElementById('saveInfoBtn');
                 btn.disabled = true;
                 btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> SAVING...';
-                const profilePayload = { email: currentUserEmail, phone: currentPhone, first_name: document.getElementById('firstName').value.trim(), last_name: document.getElementById('lastName').value.trim(), promo_channel: document.getElementById('promoChannel').value.trim(), payment_method: document.getElementById('paymentMethod').value, account_details: document.getElementById('accountDetails').value.trim(), unique_affiliate_id: currentUniqueId, ip: userDeviceIp };
+
+                const profilePayload = {
+                    email: currentUserEmail,
+                    phone: currentPhone,
+                    first_name: firstName,
+                    last_name: lastName,
+                    promo_channel: promoChannel,
+                    payment_method: paymentMethod,
+                    account_details: accountDetails,
+                    unique_affiliate_id: currentUniqueId,
+                    ip: userDeviceIp
+                };
+
                 try {
-                    await fetch('/api/affiliate?action=register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(profilePayload) });
-                    localStorage.setItem('rorraxy_affiliate_info_completed', 'true');
-                    document.getElementById('bottomNav').style.display = 'flex';
-                    showCustomNotify("PROFILE SAVED SUCCESSFULLY!", true);
-                    setTimeout(() => switchTab('dashboard'), 800);
-                } catch (err) {
-                    localStorage.setItem('rorraxy_affiliate_info_completed', 'true');
-                    document.getElementById('bottomNav').style.display = 'flex';
-                    showCustomNotify("Profile saved successfully!", true);
-                    setTimeout(() => switchTab('dashboard'), 800);
-                } finally {
-                    btn.disabled = false;
-                    btn.innerHTML = 'SAVE INFO & GO TO DASHBOARD <i class="fa-solid fa-arrow-right"></i>';
-                }
+                    await fetch('/api/affiliate?action=register', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(profilePayload)
+                    });
+                } catch (err) {}
+
+                localStorage.setItem('rorraxy_affiliate_info_completed', 'true');
+                populatePromoteLinks();
+                document.getElementById('bottomNav').style.display = 'flex';
+                if (typeof confetti === 'function') confetti({ particleCount: 110, spread: 75, origin: { y: 0.6 } });
+                btn.disabled = false;
+                btn.innerHTML = 'SAVE INFO &amp; GO TO DASHBOARD <i class="fa-solid fa-arrow-right"></i>';
+                switchTab('dashboard');
             });
         }
 
         window.addEventListener('DOMContentLoaded', async () => {
             await autoDetectIpAndCountry();
             currentUniqueId = localStorage.getItem('rorraxy_unique_aff_id') || '';
-            if (currentUniqueId) document.getElementById('uniqueIdBadge').innerText = `ID: ${currentUniqueId}`;
+            if (currentUniqueId) {
+                document.getElementById('uniqueIdBadge').innerText = `ID: ${currentUniqueId}`;
+                populatePromoteLinks();
+            }
+
             if (isAffiliateVerifiedAndComplete()) {
                 document.getElementById('view-verification').style.display = 'none';
                 document.getElementById('bottomNav').style.display = 'flex';
@@ -883,25 +1002,25 @@
                         currentUniqueId = p.unique_affiliate_id || currentUniqueId;
                         localStorage.setItem('rorraxy_unique_aff_id', currentUniqueId);
                         document.getElementById('uniqueIdBadge').innerText = `ID: ${currentUniqueId}`;
+                        populatePromoteLinks();
                         document.getElementById('firstName').value = p.first_name || '';
                         document.getElementById('lastName').value = p.last_name || '';
                         document.getElementById('infoEmail').value = currentUserEmail;
                         document.getElementById('infoPhone').value = currentPhone;
                         document.getElementById('promoChannel').value = p.promo_channel || '';
-                        document.getElementById('paymentMethod').value = p.payment_method || 'bKash';
+                        document.getElementById('paymentMethod').value = p.payment_method || '';
                         document.getElementById('accountDetails').value = p.account_details || '';
-                        switchTab('dashboard');
-                        return;
                     }
                 } catch (e) {}
+                switchTab('dashboard');
             } else {
                 document.getElementById('bottomNav').style.display = 'none';
                 const isVerified = localStorage.getItem('rorraxy_affiliate_verified') === 'true';
                 if (isVerified && currentUserEmail) {
                     document.getElementById('view-verification').style.display = 'none';
-                    switchTab('info');
                     document.getElementById('infoEmail').value = currentUserEmail;
                     document.getElementById('infoPhone').value = currentPhone;
+                    switchTab('info');
                 } else {
                     switchTab('verification');
                 }
@@ -912,7 +1031,7 @@
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js').then(() => console.log('SW Registered')).catch(err => console.log('SW Failed:', err));
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
             });
         }
     </script>
