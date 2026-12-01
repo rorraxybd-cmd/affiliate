@@ -93,11 +93,15 @@
         .promote-card { background: linear-gradient(145deg, rgba(16, 16, 26, 0.92) 0%, rgba(8, 8, 14, 0.96) 100%); border-radius: 22px; padding: 24px 18px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.05); position: relative; overflow: hidden; }
         .promote-card h3 { font-size: 0.95rem; font-weight: 800; background: var(--gold-shimmer); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShimmer 3.5s linear infinite; }
         .promote-card p { font-size: 0.75rem; color: var(--text-gray); text-transform: none; line-height: 1.5; }
-        .link-copy-box { display: flex; align-items: center; background: rgba(3, 3, 6, 0.92); border-radius: 14px; padding: 5px 6px 5px 12px; gap: 6px; box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(212, 175, 55, 0.14); width: 100%; }
-        .link-copy-input { flex: 1; min-width: 0; background: transparent !important; color: #fcf6ba !important; font-size: 0.74rem; font-weight: 600; font-family: var(--font-main); outline: none; text-transform: none; padding: 8px 2px; cursor: text; }
-        .btn-copy-inline { background: var(--gold-gradient); color: #050508; font-weight: 800; font-size: 0.68rem; padding: 9px 13px; border-radius: 10px; cursor: pointer; text-transform: uppercase; display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex-shrink: 0; transition: transform 0.18s ease, background 0.2s ease; }
-        .btn-copy-inline:active { transform: scale(0.96); }
-        .btn-copy-inline.copied { background: linear-gradient(135deg, #22c55e 0%, #4ade80 100%); color: #031208; }
+        .link-copy-box { display: flex; align-items: center; background: #ffffff; border-radius: 14px; padding: 6px 12px; gap: 10px; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.9); width: 100%; transition: box-shadow 0.25s ease; }
+        .link-copy-box:focus-within { box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.55), 0 10px 24px rgba(0, 0, 0, 0.5); }
+        .link-copy-input { flex: 1; min-width: 0; width: 100%; background: transparent !important; color: #050508 !important; font-size: 0.78rem; font-weight: 600; font-family: var(--font-main); outline: none; text-transform: none; padding: 9px 4px; cursor: text; letter-spacing: 0.1px; }
+        .btn-copy-inline { background: transparent; color: #050508; font-weight: 800; font-size: 0.72rem; letter-spacing: 0.5px; padding: 8px 10px; border-radius: 10px; cursor: pointer; text-transform: uppercase; display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex-shrink: 0; position: relative; transition: transform 0.18s ease, color 0.2s ease, background 0.2s ease; }
+        .btn-copy-inline:hover { background: rgba(0, 0, 0, 0.06); color: #aa771c; }
+        .btn-copy-inline:active { transform: scale(0.95); }
+        .btn-copy-inline.copied { color: #15803d; background: rgba(34, 197, 94, 0.14); }
+        .btn-visit-home { background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(212, 175, 55, 0.09) 100%); color: #fcf6ba; padding: 13px 16px; border-radius: 14px; font-weight: 700; font-size: 0.76rem; letter-spacing: 0.5px; cursor: pointer; text-transform: uppercase; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; width: 100%; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.08); transition: transform 0.2s ease, background 0.25s ease, color 0.25s ease; }
+        .btn-visit-home:hover { background: linear-gradient(135deg, rgba(212, 175, 55, 0.18) 0%, rgba(255, 255, 255, 0.1) 100%); color: #ffffff; transform: translateY(-1px); }
 
         .table-responsive { width: 100%; overflow-x: auto; }
         .aff-table { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-size: 0.76rem; text-align: left; white-space: nowrap; }
@@ -132,7 +136,7 @@
             .form-control, .form-select { padding: 14px 14px; font-size: 0.86rem; }
             .btn-gold { padding: 14px 16px; font-size: 0.82rem; }
             .promote-card { padding: 20px 15px; }
-            .link-copy-input { font-size: 0.72rem; }
+            .link-copy-input { font-size: 0.74rem; }
         }
     </style>
 </head>
@@ -288,9 +292,9 @@
                     <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
                         <div class="link-copy-box">
                             <input type="text" class="link-copy-input" id="linkInputBusiness" readonly aria-label="Business Affiliate Link">
-                            <button type="button" class="btn-copy-inline" id="copyBtnBusiness" onclick="copyInlineAffiliateLink('linkInputBusiness', 'copyBtnBusiness')"><i class="fa-regular fa-copy"></i> COPY</button>
+                            <button type="button" class="btn-copy-inline" id="copyBtnBusiness" onclick="copyInlineAffiliateLink('linkInputBusiness', 'copyBtnBusiness', event)">COPY</button>
                         </div>
-                        <a id="visitBtnBusiness" href="https://rorraxy.com/bs" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 12px; font-size: 0.74rem; text-decoration: none; width: 100%;"><i class="fa-solid fa-house"></i> VISIT HOME</a>
+                        <a id="visitBtnBusiness" href="https://rorraxy.com/bs" target="_blank" rel="noopener noreferrer" class="btn-visit-home"><i class="fa-solid fa-house"></i> VISIT HOME</a>
                     </div>
                 </div>
 
@@ -302,9 +306,9 @@
                     <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
                         <div class="link-copy-box">
                             <input type="text" class="link-copy-input" id="linkInputRetail" readonly aria-label="Retail Affiliate Link">
-                            <button type="button" class="btn-copy-inline" id="copyBtnRetail" onclick="copyInlineAffiliateLink('linkInputRetail', 'copyBtnRetail')"><i class="fa-regular fa-copy"></i> COPY</button>
+                            <button type="button" class="btn-copy-inline" id="copyBtnRetail" onclick="copyInlineAffiliateLink('linkInputRetail', 'copyBtnRetail', event)">COPY</button>
                         </div>
-                        <a id="visitBtnRetail" href="https://rorraxy.com" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 12px; font-size: 0.74rem; text-decoration: none; width: 100%;"><i class="fa-solid fa-house"></i> VISIT HOME</a>
+                        <a id="visitBtnRetail" href="https://rorraxy.com" target="_blank" rel="noopener noreferrer" class="btn-visit-home"><i class="fa-solid fa-house"></i> VISIT HOME</a>
                     </div>
                 </div>
 
@@ -316,9 +320,9 @@
                     <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
                         <div class="link-copy-box">
                             <input type="text" class="link-copy-input" id="linkInputWholesale" readonly aria-label="Wholesale Affiliate Link">
-                            <button type="button" class="btn-copy-inline" id="copyBtnWholesale" onclick="copyInlineAffiliateLink('linkInputWholesale', 'copyBtnWholesale')"><i class="fa-regular fa-copy"></i> COPY</button>
+                            <button type="button" class="btn-copy-inline" id="copyBtnWholesale" onclick="copyInlineAffiliateLink('linkInputWholesale', 'copyBtnWholesale', event)">COPY</button>
                         </div>
-                        <a id="visitBtnWholesale" href="https://rorraxy.com/wholesale" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 12px; font-size: 0.74rem; text-decoration: none; width: 100%;"><i class="fa-solid fa-house"></i> VISIT HOME</a>
+                        <a id="visitBtnWholesale" href="https://rorraxy.com/wholesale" target="_blank" rel="noopener noreferrer" class="btn-visit-home"><i class="fa-solid fa-house"></i> VISIT HOME</a>
                     </div>
                 </div>
             </div>
@@ -585,7 +589,31 @@
             if (visWh) visWh.href = wholesaleUrl;
         }
 
-        function copyInlineAffiliateLink(inputId, btnId) {
+        function spawnCopyParticles(anchorEl, ev) {
+            try {
+                const rect = anchorEl ? anchorEl.getBoundingClientRect() : null;
+                const originX = ev && ev.clientX ? ev.clientX : (rect ? rect.left + rect.width / 2 : window.innerWidth / 2);
+                const originY = ev && ev.clientY ? ev.clientY : (rect ? rect.top + rect.height / 2 : window.innerHeight / 2);
+                const colors = ['#d4af37', '#fcf6ba', '#ff2a85', '#4ade80', '#ffffff'];
+                for (let i = 0; i < 16; i++) {
+                    const p = document.createElement('span');
+                    const angle = (Math.PI * 2 * i) / 16 + (Math.random() * 0.25);
+                    const dist = 26 + Math.random() * 34;
+                    const dx = Math.cos(angle) * dist;
+                    const dy = Math.sin(angle) * dist - 10;
+                    const size = 5 + Math.random() * 5;
+                    p.style.cssText = `position:fixed;left:${originX}px;top:${originY}px;width:${size}px;height:${size}px;border-radius:50%;background:${colors[i % colors.length]};pointer-events:none;z-index:99999;transform:translate(-50%,-50%) scale(1);opacity:1;transition:transform 0.55s cubic-bezier(0.16,1,0.3,1),opacity 0.55s ease;box-shadow:0 0 8px ${colors[i % colors.length]};`;
+                    document.body.appendChild(p);
+                    requestAnimationFrame(() => {
+                        p.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.2)`;
+                        p.style.opacity = '0';
+                    });
+                    setTimeout(() => p.remove(), 600);
+                }
+            } catch (e) {}
+        }
+
+        function copyInlineAffiliateLink(inputId, btnId, ev) {
             const input = document.getElementById(inputId);
             const btn = document.getElementById(btnId);
             if (!input) return;
@@ -596,14 +624,15 @@
             } else {
                 document.execCommand('copy');
             }
+            spawnCopyParticles(btn, ev);
             if (btn) {
-                const origHtml = btn.innerHTML;
+                const origText = btn.textContent;
                 btn.classList.add('copied');
-                btn.innerHTML = '<i class="fa-solid fa-check"></i> COPIED';
+                btn.textContent = 'COPIED';
                 setTimeout(() => {
                     btn.classList.remove('copied');
-                    btn.innerHTML = origHtml;
-                }, 1800);
+                    btn.textContent = origText;
+                }, 1600);
             }
         }
 
