@@ -14,6 +14,7 @@
         `${domain}/management/store.js`,
         `${domain}/ui/imageHelper.js`,
         `${domain}/ui/loader.js`,
+        `${domain}ui/affiliate-tracker.js`,
         `${domain}/ui/skeleton.js`,
         `${domain}/ui/toast.js`,
         `${domain}/ui/validator.js`,
