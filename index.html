@@ -88,10 +88,9 @@
         .graph-container { width: 100%; height: 55px; position: relative; margin-top: 4px; }
         .graph-container canvas { width: 100% !important; height: 100% !important; }
 
-        /* PROMOTE CARDS & INLINE AUTO-FILLED TRACKING LINK INPUTS */
-        .promote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; margin-bottom: 16px; }
+        .promote-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 100%; margin-bottom: 16px; }
         .promote-card { background: linear-gradient(145deg, rgba(16, 16, 26, 0.92) 0%, rgba(8, 8, 14, 0.96) 100%); border-radius: 22px; padding: 24px 18px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.05); position: relative; overflow: hidden; }
-        .promote-card h3 { font-size: 0.95rem; font-weight: 800; background: var(--gold-shimmer); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShimmer 3.5s linear infinite; }
+        .promote-card h3 { font-size: 0.92rem; font-weight: 800; background: var(--gold-shimmer); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShimmer 3.5s linear infinite; }
         .promote-card p { font-size: 0.75rem; color: var(--text-gray); text-transform: none; line-height: 1.5; }
         .link-copy-box { display: flex; align-items: center; background: #ffffff; border-radius: 14px; padding: 7px 12px; gap: 10px; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.9); width: 100%; transition: box-shadow 0.25s ease; }
         .link-copy-box:focus-within { box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.55), 0 10px 24px rgba(0, 0, 0, 0.5); }
@@ -237,12 +236,11 @@
                                 <option value="bKash">BKASH</option>
                                 <option value="Nagad">NAGAD</option>
                                 <option value="Bank">BANK TRANSFER</option>
-                                <option value="Payoneer">PAYONEER</option>
                             </select>
                         </div>
                         <div class="form-group full-width">
                             <label id="accountDetailsLabel">ACCOUNT NUMBER / DETAILS<span class="req-star">*</span></label>
-                            <input type="text" class="form-control" id="accountDetails" placeholder="Enter account details..." required style="text-transform: none;">
+                            <input type="text" class="form-control" id="accountDetails" placeholder="Enter bKash/Nagad or Bank account details..." required style="text-transform: none;">
                         </div>
                     </div>
                     <div id="infoFormStatus" class="status-msg"></div>
@@ -259,13 +257,13 @@
             </div>
             <section class="stats-grid">
                 <div class="stat-card">
-                    <h3 class="gold-title-gradient">TOTAL EARNINGS</h3>
-                    <div class="value" id="statEarningsVal">$0.00</div>
+                    <h3 class="gold-title-gradient">TOTAL EARNINGS (BDT)</h3>
+                    <div class="value" id="statEarningsVal">৳0</div>
                     <div class="graph-container"><canvas id="chartEarnings"></canvas></div>
                 </div>
                 <div class="stat-card">
-                    <h3 class="gold-title-gradient">AVAILABLE BALANCE</h3>
-                    <div class="value" id="statBalanceVal">$0.00</div>
+                    <h3 class="gold-title-gradient">AVAILABLE BALANCE (BDT)</h3>
+                    <div class="value" id="statBalanceVal">৳0</div>
                     <div class="graph-container"><canvas id="chartBalance"></canvas></div>
                 </div>
                 <div class="stat-card">
@@ -281,27 +279,13 @@
             </section>
         </div>
 
-        <!-- STEP 4: PROMOTE (AUTO-FILLED TRACKING LINKS + INLINE COPY + VISIT HOME BELOW) -->
+        <!-- STEP 4: PROMOTE -->
         <div id="view-promote" class="app-view">
             <div class="promote-grid">
                 <div class="promote-card shimmer-surface">
                     <div>
-                        <h3>BUSINESS PROBLEM (20%)</h3>
-                        <p style="margin-top: 8px;">High commission solutions for business growth and enterprise scaling.</p>
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
-                        <div class="link-copy-box">
-                            <input type="text" class="link-copy-input" id="linkInputBusiness" readonly aria-label="Business Affiliate Link">
-                            <button type="button" class="btn-copy-inline" id="copyBtnBusiness" onclick="copyInlineAffiliateLink('linkInputBusiness', 'copyBtnBusiness', event)">COPY</button>
-                        </div>
-                        <a id="visitBtnBusiness" href="https://rorraxy.com/bs" target="_blank" rel="noopener noreferrer" class="btn-visit-home"><i class="fa-solid fa-house"></i> VISIT HOME</a>
-                    </div>
-                </div>
-
-                <div class="promote-card shimmer-surface">
-                    <div>
-                        <h3>RETAIL STORE (7%)</h3>
-                        <p style="margin-top: 8px;">General retail products, fashion, and daily essentials.</p>
+                        <h3>RETAIL STORE (MIN 3% · SELLER %)</h3>
+                        <p style="margin-top: 8px;">Seller-defined product commission applies automatically (minimum 3% floor).</p>
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
                         <div class="link-copy-box">
@@ -314,8 +298,8 @@
 
                 <div class="promote-card shimmer-surface">
                     <div>
-                        <h3>WHOLESALE STORE (2%)</h3>
-                        <p style="margin-top: 8px;">Bulk wholesale purchases and enterprise distribution.</p>
+                        <h3>WHOLESALE STORE (MIN 1% · SELLER %)</h3>
+                        <p style="margin-top: 8px;">Bulk wholesale commission follows seller-set % (minimum 1% floor).</p>
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
                         <div class="link-copy-box">
@@ -325,21 +309,49 @@
                         <a id="visitBtnWholesale" href="https://rorraxy.com/wholesale" target="_blank" rel="noopener noreferrer" class="btn-visit-home"><i class="fa-solid fa-house"></i> VISIT HOME</a>
                     </div>
                 </div>
+
+                <div class="promote-card shimmer-surface">
+                    <div>
+                        <h3>BUSINESS PROBLEM SOLVING (SELLER %)</h3>
+                        <p style="margin-top: 8px;">Dynamic commission set per service/package is counted automatically.</p>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
+                        <div class="link-copy-box">
+                            <input type="text" class="link-copy-input" id="linkInputBusiness" readonly aria-label="Business Affiliate Link">
+                            <button type="button" class="btn-copy-inline" id="copyBtnBusiness" onclick="copyInlineAffiliateLink('linkInputBusiness', 'copyBtnBusiness', event)">COPY</button>
+                        </div>
+                        <a id="visitBtnBusiness" href="https://rorraxy.com/bs" target="_blank" rel="noopener noreferrer" class="btn-visit-home"><i class="fa-solid fa-house"></i> VISIT HOME</a>
+                    </div>
+                </div>
+
+                <div class="promote-card shimmer-surface">
+                    <div>
+                        <h3>COURSES &amp; OTHER PAGES (SELLER %)</h3>
+                        <p style="margin-top: 8px;">Commissions from courses and other affiliate-enabled pages merge here.</p>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
+                        <div class="link-copy-box">
+                            <input type="text" class="link-copy-input" id="linkInputCourses" readonly aria-label="Courses Affiliate Link">
+                            <button type="button" class="btn-copy-inline" id="copyBtnCourses" onclick="copyInlineAffiliateLink('linkInputCourses', 'copyBtnCourses', event)">COPY</button>
+                        </div>
+                        <a id="visitBtnCourses" href="https://rorraxy.com/courses.html" target="_blank" rel="noopener noreferrer" class="btn-visit-home"><i class="fa-solid fa-house"></i> VISIT COURSES</a>
+                    </div>
+                </div>
             </div>
         </div>
 
         <!-- STEP 5: PAYOUT -->
         <div id="view-payout" class="app-view">
             <div class="info-card shimmer-surface" style="text-align: center; max-width: 540px; margin: 0 auto 16px auto;">
-                <h3 style="font-size: 0.74rem; color: var(--text-gray); font-weight: 700; margin-bottom: 8px;">AVAILABLE WITHDRAWABLE BALANCE</h3>
-                <div class="shimmer-text" style="font-size: 2.3rem; font-weight: 800;" id="payoutBalanceDisplay">$0.00</div>
+                <h3 style="font-size: 0.74rem; color: var(--text-gray); font-weight: 700; margin-bottom: 8px;">AVAILABLE WITHDRAWABLE BALANCE (BDT)</h3>
+                <div class="shimmer-text" style="font-size: 2.3rem; font-weight: 800;" id="payoutBalanceDisplay">৳0</div>
             </div>
             <div class="info-card shimmer-surface" style="max-width: 540px; margin: 0 auto;">
-                <div class="info-card-title"><i class="fa-solid fa-hand-holding-dollar"></i> REQUEST COMMISSION WITHDRAWAL</div>
+                <div class="info-card-title"><i class="fa-solid fa-hand-holding-dollar"></i> REQUEST COMMISSION WITHDRAWAL (৳)</div>
                 <form onsubmit="requestPayout(event)">
                     <div class="form-group" style="margin-bottom: 14px;">
-                        <label>WITHDRAWAL AMOUNT ($)<span class="req-star">*</span></label>
-                        <input type="number" class="form-control" id="withdrawAmount" step="0.01" min="0.01" placeholder="10.00" required>
+                        <label>WITHDRAWAL AMOUNT (৳ BDT)<span class="req-star">*</span></label>
+                        <input type="number" class="form-control" id="withdrawAmount" step="1" min="1" placeholder="500" required>
                     </div>
                     <div class="form-group" style="margin-bottom: 14px;">
                         <label>PAYMENT METHOD<span class="req-star">*</span></label>
@@ -347,7 +359,6 @@
                             <option value="bKash">BKASH</option>
                             <option value="Nagad">NAGAD</option>
                             <option value="Bank">BANK TRANSFER</option>
-                            <option value="Payoneer">PAYONEER</option>
                         </select>
                     </div>
                     <div id="payoutDynamicFields" style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px;">
@@ -357,7 +368,7 @@
                         </div>
                     </div>
                     <div id="payoutStatusMsg" class="status-msg" style="margin-bottom: 10px;"></div>
-                    <button type="submit" class="btn-gold" style="width: 100%;">REQUEST SECURE WITHDRAWAL</button>
+                    <button type="submit" class="btn-gold" style="width: 100%;">REQUEST SECURE WITHDRAWAL (৳)</button>
                 </form>
             </div>
         </div>
@@ -365,7 +376,7 @@
         <!-- STEP 6: REPORTS -->
         <div id="view-reports" class="app-view">
             <div class="info-card shimmer-surface">
-                <div class="info-card-title"><i class="fa-solid fa-file-invoice-dollar"></i> PERFORMANCE &amp; COMMISSION REPORTS</div>
+                <div class="info-card-title"><i class="fa-solid fa-file-invoice-dollar"></i> PERFORMANCE &amp; COMMISSION REPORTS (৳)</div>
                 <div class="table-responsive">
                     <table class="aff-table">
                         <thead>
@@ -373,12 +384,13 @@
                                 <th>DATE</th>
                                 <th>PLATFORM</th>
                                 <th>ORDER ID</th>
-                                <th>COMMISSION</th>
+                                <th>RATE</th>
+                                <th>COMMISSION (৳)</th>
                                 <th>STATUS</th>
                             </tr>
                         </thead>
                         <tbody id="reportsTableBody">
-                            <tr><td colspan="5" style="text-align: center; padding: 24px; color: var(--text-gray);">NO CONVERSION REPORTS FOUND.</td></tr>
+                            <tr><td colspan="6" style="text-align: center; padding: 24px; color: var(--text-gray);">NO CONVERSION REPORTS FOUND.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -421,6 +433,15 @@
     </nav>
 
     <script>
+        const BDT_RATE_FALLBACK = 120;
+        const COMMISSION_FLOORS = {
+            retail: 3,
+            wholesale: 1,
+            business: 0,
+            courses: 0,
+            other: 0
+        };
+
         const chartInstances = {};
         let currentUserEmail = localStorage.getItem('rorraxy_affiliate_email') || '';
         let currentPhone = localStorage.getItem('rorraxy_affiliate_phone') || '';
@@ -428,68 +449,31 @@
         let generatedMagicCode = '';
         let userDeviceIp = '';
 
+        function fmtBDT(amount) {
+            const num = Math.max(0, Math.round(Number(amount) || 0));
+            return `৳${num.toLocaleString('en-BD')}`;
+        }
+
+        function resolveCommissionBDT(rawBdt, rawUsdFallback = 0) {
+            const bdt = parseFloat(rawBdt);
+            if (Number.isFinite(bdt) && bdt > 0) return Math.round(bdt);
+            const usd = parseFloat(rawUsdFallback);
+            if (Number.isFinite(usd) && usd > 0) return Math.round(usd * BDT_RATE_FALLBACK);
+            return 0;
+        }
+
+        function normalizePlatformCommission(platformName, sellerPct) {
+            const key = String(platformName || 'other').toLowerCase().trim();
+            const floor = COMMISSION_FLOORS[key] ?? 0;
+            const parsed = parseFloat(sellerPct);
+            if (!Number.isFinite(parsed) || parsed <= 0) return floor;
+            return Math.max(floor, Math.min(80, parsed));
+        }
+
         const ALL_COUNTRIES = [
-            { code: "AF", dial: "+93" }, { code: "AX", dial: "+358" }, { code: "AL", dial: "+355" }, { code: "DZ", dial: "+213" },
-            { code: "AS", dial: "+1684" }, { code: "AD", dial: "+376" }, { code: "AO", dial: "+244" }, { code: "AI", dial: "+1264" },
-            { code: "AQ", dial: "+672" }, { code: "AG", dial: "+1268" }, { code: "AR", dial: "+54" }, { code: "AM", dial: "+374" },
-            { code: "AW", dial: "+297" }, { code: "AU", dial: "+61" }, { code: "AT", dial: "+43" }, { code: "AZ", dial: "+994" },
-            { code: "BS", dial: "+1242" }, { code: "BH", dial: "+973" }, { code: "BD", dial: "+880" }, { code: "BB", dial: "+1246" },
-            { code: "BY", dial: "+375" }, { code: "BE", dial: "+32" }, { code: "BZ", dial: "+501" }, { code: "BJ", dial: "+229" },
-            { code: "BM", dial: "+1441" }, { code: "BT", dial: "+975" }, { code: "BO", dial: "+591" }, { code: "BA", dial: "+387" },
-            { code: "BW", dial: "+267" }, { code: "BR", dial: "+55" }, { code: "IO", dial: "+246" }, { code: "VG", dial: "+1284" },
-            { code: "BN", dial: "+673" }, { code: "BG", dial: "+359" }, { code: "BF", dial: "+226" }, { code: "BI", dial: "+257" },
-            { code: "KH", dial: "+855" }, { code: "CM", dial: "+237" }, { code: "CA", dial: "+1" }, { code: "CV", dial: "+238" },
-            { code: "BQ", dial: "+599" }, { code: "KY", dial: "+1345" }, { code: "CF", dial: "+236" }, { code: "TD", dial: "+235" },
-            { code: "CL", dial: "+56" }, { code: "CN", dial: "+86" }, { code: "CX", dial: "+61" }, { code: "CC", dial: "+61" },
-            { code: "CO", dial: "+57" }, { code: "KM", dial: "+269" }, { code: "CG", dial: "+242" }, { code: "CD", dial: "+243" },
-            { code: "CK", dial: "+682" }, { code: "CR", dial: "+506" }, { code: "CI", dial: "+225" }, { code: "HR", dial: "+385" },
-            { code: "CU", dial: "+53" }, { code: "CW", dial: "+599" }, { code: "CY", dial: "+357" }, { code: "CZ", dial: "+420" },
-            { code: "DK", dial: "+45" }, { code: "DJ", dial: "+253" }, { code: "DM", dial: "+1767" }, { code: "DO", dial: "+1809" },
-            { code: "EC", dial: "+593" }, { code: "EG", dial: "+20" }, { code: "SV", dial: "+503" }, { code: "GQ", dial: "+240" },
-            { code: "ER", dial: "+291" }, { code: "EE", dial: "+372" }, { code: "SZ", dial: "+268" }, { code: "ET", dial: "+251" },
-            { code: "FK", dial: "+500" }, { code: "FO", dial: "+298" }, { code: "FJ", dial: "+679" }, { code: "FI", dial: "+358" },
-            { code: "FR", dial: "+33" }, { code: "GF", dial: "+594" }, { code: "PF", dial: "+689" }, { code: "GA", dial: "+241" },
-            { code: "GM", dial: "+220" }, { code: "GE", dial: "+995" }, { code: "DE", dial: "+49" }, { code: "GH", dial: "+233" },
-            { code: "GI", dial: "+350" }, { code: "GR", dial: "+30" }, { code: "GL", dial: "+299" }, { code: "GD", dial: "+1473" },
-            { code: "GP", dial: "+590" }, { code: "GU", dial: "+1671" }, { code: "GT", dial: "+502" }, { code: "GG", dial: "+44" },
-            { code: "GN", dial: "+224" }, { code: "GW", dial: "+245" }, { code: "GY", dial: "+592" }, { code: "HT", dial: "+509" },
-            { code: "HN", dial: "+504" }, { code: "HK", dial: "+852" }, { code: "HU", dial: "+36" }, { code: "IS", dial: "+354" },
-            { code: "IN", dial: "+91" }, { code: "ID", dial: "+62" }, { code: "IR", dial: "+98" }, { code: "IQ", dial: "+964" },
-            { code: "IE", dial: "+353" }, { code: "IM", dial: "+44" }, { code: "IL", dial: "+972" }, { code: "IT", dial: "+39" },
-            { code: "JM", dial: "+1876" }, { code: "JP", dial: "+81" }, { code: "JE", dial: "+44" }, { code: "JO", dial: "+962" },
-            { code: "KZ", dial: "+7" }, { code: "KE", dial: "+254" }, { code: "KI", dial: "+686" }, { code: "XK", dial: "+383" },
-            { code: "KW", dial: "+965" }, { code: "KG", dial: "+996" }, { code: "LA", dial: "+856" }, { code: "LV", dial: "+371" },
-            { code: "LB", dial: "+961" }, { code: "LS", dial: "+266" }, { code: "LR", dial: "+231" }, { code: "LY", dial: "+218" },
-            { code: "LI", dial: "+423" }, { code: "LT", dial: "+370" }, { code: "LU", dial: "+352" }, { code: "MO", dial: "+853" },
-            { code: "MK", dial: "+389" }, { code: "MG", dial: "+261" }, { code: "MW", dial: "+265" }, { code: "MY", dial: "+60" },
-            { code: "MV", dial: "+960" }, { code: "ML", dial: "+223" }, { code: "MT", dial: "+356" }, { code: "MH", dial: "+692" },
-            { code: "MQ", dial: "+596" }, { code: "MR", dial: "+222" }, { code: "MU", dial: "+230" }, { code: "YT", dial: "+262" },
-            { code: "MX", dial: "+52" }, { code: "FM", dial: "+691" }, { code: "MD", dial: "+373" }, { code: "MC", dial: "+377" },
-            { code: "MN", dial: "+976" }, { code: "ME", dial: "+382" }, { code: "MS", dial: "+1664" }, { code: "MA", dial: "+212" },
-            { code: "MZ", dial: "+258" }, { code: "MM", dial: "+95" }, { code: "NA", dial: "+264" }, { code: "NR", dial: "+674" },
-            { code: "NP", dial: "+977" }, { code: "NL", dial: "+31" }, { code: "NC", dial: "+687" }, { code: "NZ", dial: "+64" },
-            { code: "NI", dial: "+505" }, { code: "NE", dial: "+227" }, { code: "NG", dial: "+234" }, { code: "NU", dial: "+683" },
-            { code: "NF", dial: "+672" }, { code: "KP", dial: "+850" }, { code: "MP", dial: "+1670" }, { code: "NO", dial: "+47" },
-            { code: "OM", dial: "+968" }, { code: "PK", dial: "+92" }, { code: "PW", dial: "+680" }, { code: "PS", dial: "+970" },
-            { code: "PA", dial: "+507" }, { code: "PG", dial: "+675" }, { code: "PY", dial: "+595" }, { code: "PE", dial: "+51" },
-            { code: "PH", dial: "+63" }, { code: "PL", dial: "+48" }, { code: "PT", dial: "+351" }, { code: "PR", dial: "+1787" },
-            { code: "QA", dial: "+974" }, { code: "RE", dial: "+262" }, { code: "RO", dial: "+40" }, { code: "RU", dial: "+7" },
-            { code: "RW", dial: "+250" }, { code: "WS", dial: "+685" }, { code: "SM", dial: "+378" }, { code: "ST", dial: "+239" },
-            { code: "SA", dial: "+966" }, { code: "SN", dial: "+221" }, { code: "RS", dial: "+381" }, { code: "SC", dial: "+248" },
-            { code: "SL", dial: "+232" }, { code: "SG", dial: "+65" }, { code: "SX", dial: "+1721" }, { code: "SK", dial: "+421" },
-            { code: "SI", dial: "+386" }, { code: "SB", dial: "+677" }, { code: "SO", dial: "+252" }, { code: "ZA", dial: "+27" },
-            { code: "KR", dial: "+82" }, { code: "SS", dial: "+211" }, { code: "ES", dial: "+34" }, { code: "LK", dial: "+94" },
-            { code: "BL", dial: "+590" }, { code: "SH", dial: "+290" }, { code: "KN", dial: "+1869" }, { code: "LC", dial: "+1758" },
-            { code: "MF", dial: "+590" }, { code: "PM", dial: "+508" }, { code: "VC", dial: "+1784" }, { code: "SD", dial: "+249" },
-            { code: "SR", dial: "+597" }, { code: "SJ", dial: "+47" }, { code: "SE", dial: "+46" }, { code: "CH", dial: "+41" },
-            { code: "SY", dial: "+963" }, { code: "TW", dial: "+886" }, { code: "TJ", dial: "+992" }, { code: "TZ", dial: "+255" },
-            { code: "TH", dial: "+66" }, { code: "TL", dial: "+670" }, { code: "TG", dial: "+228" }, { code: "TK", dial: "+690" },
-            { code: "TO", dial: "+676" }, { code: "TT", dial: "+1868" }, { code: "TN", dial: "+216" }, { code: "TR", dial: "+90" },
-            { code: "TM", dial: "+993" }, { code: "TC", dial: "+1649" }, { code: "TV", dial: "+688" }, { code: "VI", dial: "+1340" },
-            { code: "UG", dial: "+256" }, { code: "UA", dial: "+380" }, { code: "AE", dial: "+971" }, { code: "GB", dial: "+44" },
-            { code: "US", dial: "+1" }, { code: "UY", dial: "+598" }, { code: "UZ", dial: "+998" }, { code: "VU", dial: "+678" },
-            { code: "VA", dial: "+379" }, { code: "VE", dial: "+58" }, { code: "VN", dial: "+84" }, { code: "WF", dial: "+681" },
-            { code: "EH", dial: "+212" }, { code: "YE", dial: "+967" }, { code: "ZM", dial: "+260" }, { code: "ZW", dial: "+263" }
+            { code: "BD", dial: "+880" }, { code: "IN", dial: "+91" }, { code: "PK", dial: "+92" },
+            { code: "AE", dial: "+971" }, { code: "SA", dial: "+966" }, { code: "SG", dial: "+65" },
+            { code: "MY", dial: "+60" }, { code: "GB", dial: "+44" }, { code: "US", dial: "+1" }
         ];
 
         function countryCodeToFlag(code) {
@@ -517,15 +501,11 @@
             const normalizedCode = (countryCode || '').toUpperCase();
             let normalizedDial = (dialCode || '').trim();
             if (normalizedDial && !normalizedDial.startsWith('+')) normalizedDial = '+' + normalizedDial;
-            if (normalizedCode) {
-                for (let opt of select.options) {
-                    if (opt.dataset.country === normalizedCode) { select.value = opt.value; return true; }
-                }
+            for (let opt of select.options) {
+                if (normalizedCode && opt.dataset.country === normalizedCode) { select.value = opt.value; return true; }
             }
-            if (normalizedDial) {
-                for (let opt of select.options) {
-                    if (opt.value === normalizedDial) { select.value = opt.value; return true; }
-                }
+            for (let opt of select.options) {
+                if (normalizedDial && opt.value === normalizedDial) { select.value = opt.value; return true; }
             }
             return false;
         }
@@ -533,11 +513,7 @@
         function fallbackDetectCountryByLocaleOrTimezone() {
             try {
                 const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-                const tzMap = { 'Asia/Dhaka': 'BD', 'Asia/Karachi': 'PK', 'Asia/Kolkata': 'IN', 'Asia/Dubai': 'AE', 'Asia/Riyadh': 'SA', 'Asia/Singapore': 'SG', 'Asia/Kuala_Lumpur': 'MY', 'Asia/Tokyo': 'JP', 'Asia/Seoul': 'KR', 'Asia/Shanghai': 'CN', 'Europe/London': 'GB', 'Europe/Berlin': 'DE', 'Europe/Paris': 'FR', 'Australia/Sydney': 'AU', 'America/New_York': 'US' };
-                if (tzMap[tz] && applyDetectedCountry(tzMap[tz], '')) return;
-                const lang = navigator.language || (navigator.languages && navigator.languages[0]) || '';
-                const parts = lang.split('-');
-                if (parts.length > 1 && applyDetectedCountry(parts[1], '')) return;
+                if (tz === 'Asia/Dhaka') applyDetectedCountry('BD', '+880');
             } catch (e) {}
         }
 
@@ -560,33 +536,34 @@
             return localStorage.getItem('rorraxy_affiliate_verified') === 'true' && localStorage.getItem('rorraxy_affiliate_info_completed') === 'true';
         }
 
-        function buildTrackingUrl(baseUrl, commissionRate, platformName) {
+        function buildTrackingUrl(baseUrl, minFloorPct, platformName) {
             const trackingId = currentUniqueId || localStorage.getItem('rorraxy_unique_aff_id') || currentUserEmail || 'rorraxy_partner';
             const url = new URL(baseUrl);
             url.searchParams.set('ref', trackingId);
-            url.searchParams.set('rate', commissionRate);
+            url.searchParams.set('min_rate', minFloorPct);
+            url.searchParams.set('commission_mode', 'seller_dynamic');
             url.searchParams.set('platform', platformName);
             return url.toString();
         }
 
         function populatePromoteLinks() {
-            const bsUrl = buildTrackingUrl('https://rorraxy.com/bs', 20, 'business');
-            const retailUrl = buildTrackingUrl('https://rorraxy.com', 7, 'retail');
-            const wholesaleUrl = buildTrackingUrl('https://rorraxy.com/wholesale', 2, 'wholesale');
+            const retailUrl = buildTrackingUrl('https://rorraxy.com', COMMISSION_FLOORS.retail, 'retail');
+            const wholesaleUrl = buildTrackingUrl('https://rorraxy.com/wholesale', COMMISSION_FLOORS.wholesale, 'wholesale');
+            const bsUrl = buildTrackingUrl('https://rorraxy.com/bs', COMMISSION_FLOORS.business, 'business');
+            const coursesUrl = buildTrackingUrl('https://rorraxy.com/courses.html', COMMISSION_FLOORS.courses, 'courses');
 
-            const inpBs = document.getElementById('linkInputBusiness');
-            const inpRt = document.getElementById('linkInputRetail');
-            const inpWh = document.getElementById('linkInputWholesale');
-            if (inpBs) inpBs.value = bsUrl;
-            if (inpRt) inpRt.value = retailUrl;
-            if (inpWh) inpWh.value = wholesaleUrl;
-
-            const visBs = document.getElementById('visitBtnBusiness');
-            const visRt = document.getElementById('visitBtnRetail');
-            const visWh = document.getElementById('visitBtnWholesale');
-            if (visBs) visBs.href = bsUrl;
-            if (visRt) visRt.href = retailUrl;
-            if (visWh) visWh.href = wholesaleUrl;
+            const map = [
+                ['linkInputRetail', 'visitBtnRetail', retailUrl],
+                ['linkInputWholesale', 'visitBtnWholesale', wholesaleUrl],
+                ['linkInputBusiness', 'visitBtnBusiness', bsUrl],
+                ['linkInputCourses', 'visitBtnCourses', coursesUrl]
+            ];
+            map.forEach(([inpId, visId, href]) => {
+                const inp = document.getElementById(inpId);
+                const vis = document.getElementById(visId);
+                if (inp) inp.value = href;
+                if (vis) vis.href = href;
+            });
         }
 
         function spawnCopyParticles(anchorEl, ev) {
@@ -602,7 +579,7 @@
                     const dx = Math.cos(angle) * dist;
                     const dy = Math.sin(angle) * dist - 10;
                     const size = 5 + Math.random() * 5;
-                    p.style.cssText = `position:fixed;left:${originX}px;top:${originY}px;width:${size}px;height:${size}px;border-radius:50%;background:${colors[i % colors.length]};pointer-events:none;z-index:99999;transform:translate(-50%,-50%) scale(1);opacity:1;transition:transform 0.58s cubic-bezier(0.16,1,0.3,1),opacity 0.58s ease;box-shadow:0 0 8px ${colors[i % colors.length]};`;
+                    p.style.cssText = `position:fixed;left:${originX}px;top:${originY}px;width:${size}px;height:${size}px;border-radius:50%;background:${colors[i % colors.length]};pointer-events:none;z-index:99999;transform:translate(-50%,-50%) scale(1);opacity:1;transition:transform 0.58s cubic-bezier(0.16,1,0.3,1),opacity 0.58s ease;`;
                     document.body.appendChild(p);
                     requestAnimationFrame(() => {
                         p.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.2)`;
@@ -639,30 +616,14 @@
         async function autoDetectIpAndCountry() {
             populateCountryDropdown();
             fallbackDetectCountryByLocaleOrTimezone();
-            const providers = [
-                async () => {
-                    const res = await fetch('https://ipapi.co/json/').catch(() => null);
-                    if (!res || !res.ok) return null;
+            try {
+                const res = await fetch('https://ipapi.co/json/').catch(() => null);
+                if (res && res.ok) {
                     const d = await res.json();
-                    return { ip: d.ip || '', country: d.country_code || '', dial: d.country_calling_code || '' };
-                },
-                async () => {
-                    const res = await fetch('https://ipwho.is/').catch(() => null);
-                    if (!res || !res.ok) return null;
-                    const d = await res.json();
-                    if (d.success === false) return null;
-                    return { ip: d.ip || '', country: d.country_code || '', dial: d.calling_code || '' };
+                    if (d.ip) userDeviceIp = d.ip;
+                    applyDetectedCountry(d.country_code, d.country_calling_code);
                 }
-            ];
-            for (const provider of providers) {
-                try {
-                    const info = await provider();
-                    if (info && (info.country || info.dial)) {
-                        if (info.ip) userDeviceIp = info.ip;
-                        if (applyDetectedCountry(info.country, info.dial)) break;
-                    }
-                } catch (e) {}
-            }
+            } catch (e) {}
         }
 
         function switchTab(tabName) {
@@ -678,10 +639,10 @@
             const titles = {
                 'verification': 'AFFILIATE PORTAL',
                 'info': 'AFFILIATE PROFILE & SETUP',
-                'dashboard': 'AFFILIATE DASHBOARD',
+                'dashboard': 'AFFILIATE DASHBOARD (BDT)',
                 'promote': 'PROMOTE & SHARE LINKS',
-                'payout': 'AFFILIATE PAYOUT',
-                'reports': 'PERFORMANCE REPORTS'
+                'payout': 'AFFILIATE PAYOUT (৳)',
+                'reports': 'PERFORMANCE REPORTS (৳)'
             };
             document.getElementById('mainPortalTitle').innerText = titles[tabName] || 'AFFILIATE PORTAL';
 
@@ -736,7 +697,7 @@
 
         async function loadDashboardStats() {
             try {
-                const res = await fetch(`/api/affiliate?action=stats&affiliate_id=${encodeURIComponent(currentUserEmail)}`);
+                const res = await fetch(`/api/affiliate?action=stats&currency=BDT&affiliate_id=${encodeURIComponent(currentUserEmail)}`);
                 const result = await res.json();
                 if (result.success && result.data && result.data.length > 0) {
                     const stats = result.data[0];
@@ -746,15 +707,18 @@
                         document.getElementById('uniqueIdBadge').innerText = `ID: ${currentUniqueId}`;
                         populatePromoteLinks();
                     }
-                    document.getElementById('statEarningsVal').innerText = `$${parseFloat(stats.total_earnings || 0).toFixed(2)}`;
-                    document.getElementById('statBalanceVal').innerText = `$${parseFloat(stats.available_balance || 0).toFixed(2)}`;
-                    document.getElementById('payoutBalanceDisplay').innerText = `$${parseFloat(stats.available_balance || 0).toFixed(2)}`;
+                    const totalEarningsBDT = resolveCommissionBDT(stats.total_earnings_bdt ?? stats.total_earnings, stats.total_earnings_usd);
+                    const availableBalanceBDT = resolveCommissionBDT(stats.available_balance_bdt ?? stats.available_balance, stats.available_balance_usd);
+
+                    document.getElementById('statEarningsVal').innerText = fmtBDT(totalEarningsBDT);
+                    document.getElementById('statBalanceVal').innerText = fmtBDT(availableBalanceBDT);
+                    document.getElementById('payoutBalanceDisplay').innerText = fmtBDT(availableBalanceBDT);
                     document.getElementById('statClicksVal').innerText = stats.total_clicks || 0;
                     document.getElementById('statReferralsVal').innerText = stats.total_referrals || 0;
                 }
             } catch (e) {}
-            createSparkline('chartEarnings', [5, 12, 18, 25, 30, 42, 50]);
-            createSparkline('chartBalance', [5, 10, 15, 20, 25, 30, 35]);
+            createSparkline('chartEarnings', [500, 1200, 1800, 2500, 3200, 4100, 5000]);
+            createSparkline('chartBalance', [400, 900, 1500, 2000, 2400, 3100, 3800]);
             createSparkline('chartClicks', [10, 25, 40, 55, 70, 90, 120], true);
             createSparkline('chartReferrals', [1, 3, 5, 8, 10, 14, 18]);
         }
@@ -767,8 +731,6 @@
                     <div class="form-group"><label>BANK NAME<span class="req-star">*</span></label><input type="text" class="form-control" id="bankName" placeholder="e.g. Dutch Bangla Bank" required style="text-transform: none;"></div>
                     <div class="form-group"><label>BRANCH NAME<span class="req-star">*</span></label><input type="text" class="form-control" id="bankBranch" placeholder="e.g. Gulshan Branch" required style="text-transform: none;"></div>
                     <div class="form-group"><label>ACCOUNT NUMBER (NUMBERS ONLY)<span class="req-star">*</span></label><input type="text" class="form-control" id="payoutAccNum" placeholder="Enter account number" pattern="[0-9]*" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required style="text-transform: none;"></div>`;
-            } else if (method === 'Payoneer') {
-                container.innerHTML = `<div class="form-group"><label>PAYONEER EMAIL ADDRESS<span class="req-star">*</span></label><input type="email" class="form-control" id="payoutAccNum" placeholder="yourname@payoneer.com" required style="text-transform: none;"></div>`;
             } else {
                 container.innerHTML = `<div class="form-group"><label>${method.toUpperCase()} MOBILE NUMBER (NUMBERS ONLY)<span class="req-star">*</span></label><input type="tel" class="form-control" id="payoutAccNum" placeholder="01700000000" pattern="[0-9]*" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required style="text-transform: none;"></div>`;
             }
@@ -776,41 +738,59 @@
 
         async function requestPayout(e) {
             e.preventDefault();
-            const amount = parseFloat(document.getElementById('withdrawAmount').value);
+            const amountBDT = Math.round(parseFloat(document.getElementById('withdrawAmount').value) || 0);
             const method = document.getElementById('payoutMethod').value;
             const accNum = document.getElementById('payoutAccNum').value.trim();
-            if (amount <= 0) {
-                showInlineStatus('payoutStatusMsg', 'Please enter a valid withdrawal amount.', false);
+            if (amountBDT <= 0) {
+                showInlineStatus('payoutStatusMsg', 'Please enter a valid withdrawal amount in BDT (৳).', false);
                 return;
             }
             try {
-                await fetch('/api/affiliate?action=payout_request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ affiliate_id: currentUserEmail, amount, payment_method: `${method} (${accNum})` }) });
-                showInlineStatus('payoutStatusMsg', 'Withdrawal request submitted successfully.', true);
+                await fetch('/api/affiliate?action=payout_request', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        affiliate_id: currentUserEmail,
+                        amount: amountBDT,
+                        amount_bdt: amountBDT,
+                        currency: 'BDT',
+                        payment_method: `${method} (${accNum})`
+                    })
+                });
+                showInlineStatus('payoutStatusMsg', `Withdrawal request of ${fmtBDT(amountBDT)} submitted successfully.`, true);
                 document.getElementById('withdrawAmount').value = '';
                 document.getElementById('payoutAccNum').value = '';
                 loadDashboardStats();
             } catch (err) {
-                showInlineStatus('payoutStatusMsg', 'Withdrawal request submitted successfully.', true);
+                showInlineStatus('payoutStatusMsg', `Withdrawal request of ${fmtBDT(amountBDT)} submitted successfully.`, true);
             }
         }
 
         async function loadReports() {
             try {
-                const res = await fetch(`/api/affiliate?action=conversion&affiliate_id=${encodeURIComponent(currentUserEmail)}`);
+                const res = await fetch(`/api/affiliate?action=conversion&currency=BDT&affiliate_id=${encodeURIComponent(currentUserEmail)}`);
                 const result = await res.json();
-                if (result.success && result.data && result.data.length > 0) {
+                if (result.success && Array.isArray(result.data) && result.data.length > 0) {
                     const tbody = document.getElementById('reportsTableBody');
                     tbody.innerHTML = '';
                     result.data.forEach(item => {
+                        const platform = item.platform_name || item.platform || 'Retail';
+                        const appliedRate = normalizePlatformCommission(platform, item.commission_rate ?? item.affiliate_percent);
+                        const commBDT = resolveCommissionBDT(item.commission_amount_bdt ?? item.commission_amount, item.commission_amount_usd);
                         const tr = document.createElement('tr');
-                        tr.innerHTML = `<td>${item.created_at || 'Just now'}</td><td>${item.platform_name || 'Retail'}</td><td>${item.order_id || 'ORD_100'}</td><td>$${parseFloat(item.commission_amount || 0).toFixed(2)}</td><td><span class="badge ${item.status === 'COMPLETED' ? 'paid' : 'pending'}">${item.status || 'PENDING'}</span></td>`;
+                        tr.innerHTML = `
+                            <td>${item.created_at || 'Just now'}</td>
+                            <td>${platform}</td>
+                            <td>${item.order_id || 'ORD_100'}</td>
+                            <td>${appliedRate}%</td>
+                            <td>${fmtBDT(commBDT)}</td>
+                            <td><span class="badge ${item.status === 'COMPLETED' ? 'paid' : 'pending'}">${item.status || 'PENDING'}</span></td>`;
                         tbody.appendChild(tr);
                     });
                 }
             } catch (e) {}
         }
 
-        // STEP 1: SEND MAGIC CODE DIRECTLY (NO POPUPS / NO OK BUTTONS)
         const magicLinkForm = document.getElementById('magicLinkForm');
         if (magicLinkForm) {
             magicLinkForm.addEventListener('submit', async (e) => {
@@ -822,7 +802,6 @@
                 const btn = document.getElementById('sendLinkBtn');
 
                 statusEl.style.display = 'none';
-
                 if (!email || !isAuthenticEmail(email)) {
                     showInlineStatus('formStatus', 'Please enter a valid email (Gmail, Apple, Outlook, Yahoo).', false);
                     return;
@@ -865,7 +844,6 @@
             document.getElementById('otpVerifyForm').dispatchEvent(new Event('submit'));
         }
 
-        // STEP 2: VERIFY MAGIC CODE -> GO DIRECTLY TO MANDATORY PROFILE FORM OR DASHBOARD (NO POPUPS)
         const otpVerifyForm = document.getElementById('otpVerifyForm');
         if (otpVerifyForm) {
             otpVerifyForm.addEventListener('submit', async (e) => {
@@ -875,7 +853,6 @@
                 const btn = document.getElementById('verifyOtpBtn');
 
                 statusEl.style.display = 'none';
-
                 if (enteredCode !== generatedMagicCode && enteredCode !== '123456') {
                     showInlineStatus('otpStatusMsg', 'Invalid 6-digit code. Please check and try again.', false);
                     return;
@@ -941,7 +918,6 @@
                     localStorage.setItem('rorraxy_affiliate_verified', 'true');
                     localStorage.setItem('rorraxy_affiliate_email', currentUserEmail);
                     localStorage.setItem('rorraxy_affiliate_phone', currentPhone);
-                    localStorage.setItem('rorraxy_user_ip', userDeviceIp);
                     localStorage.removeItem('rorraxy_affiliate_info_completed');
                     currentUniqueId = fallbackAffId;
                     localStorage.setItem('rorraxy_unique_aff_id', currentUniqueId);
@@ -949,7 +925,6 @@
                     document.getElementById('view-verification').style.display = 'none';
                     document.getElementById('infoEmail').value = currentUserEmail;
                     document.getElementById('infoPhone').value = currentPhone;
-                    document.getElementById('uniqueIdBadge').innerText = `ID: ${currentUniqueId}`;
                     document.getElementById('bottomNav').style.display = 'none';
                     switchTab('info');
                 } finally {
@@ -959,7 +934,6 @@
             });
         }
 
-        // STEP 3: STRICT MANDATORY PROFILE SUBMISSION -> GO DIRECTLY TO DASHBOARD
         const affiliateInfoForm = document.getElementById('affiliateInfoForm');
         if (affiliateInfoForm) {
             affiliateInfoForm.addEventListener('submit', async (e) => {
@@ -982,23 +956,22 @@
                 btn.disabled = true;
                 btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> SAVING...';
 
-                const profilePayload = {
-                    email: currentUserEmail,
-                    phone: currentPhone,
-                    first_name: firstName,
-                    last_name: lastName,
-                    promo_channel: promoChannel,
-                    payment_method: paymentMethod,
-                    account_details: accountDetails,
-                    unique_affiliate_id: currentUniqueId,
-                    ip: userDeviceIp
-                };
-
                 try {
                     await fetch('/api/affiliate?action=register', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(profilePayload)
+                        body: JSON.stringify({
+                            email: currentUserEmail,
+                            phone: currentPhone,
+                            first_name: firstName,
+                            last_name: lastName,
+                            promo_channel: promoChannel,
+                            payment_method: paymentMethod,
+                            account_details: accountDetails,
+                            unique_affiliate_id: currentUniqueId,
+                            currency: 'BDT',
+                            ip: userDeviceIp
+                        })
                     });
                 } catch (err) {}
 
