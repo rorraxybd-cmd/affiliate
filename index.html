@@ -35,7 +35,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; border: none !important; }
         html, body { width: 100%; min-height: 100vh; min-height: 100dvh; overflow-x: hidden; background: radial-gradient(circle at 50% 25%, #0e0e18 0%, #030305 75%) !important; color: var(--text-white); font-family: var(--font-main); font-size: 14px; -webkit-font-smoothing: antialiased; }
         body { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 16px 100px 16px; text-transform: uppercase; }
-        .main-container { width: 100%; max-width: 980px; margin: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .main-container { width: 100%; max-width: 1140px; margin: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; }
         .app-view { display: none; width: 100%; animation: softFadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
         .app-view.active { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
         @keyframes softFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -88,10 +88,11 @@
         .graph-container { width: 100%; height: 55px; position: relative; margin-top: 4px; }
         .graph-container canvas { width: 100% !important; height: 100% !important; }
 
-        .promote-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 100%; margin-bottom: 16px; }
-        .promote-card { background: linear-gradient(145deg, rgba(16, 16, 26, 0.92) 0%, rgba(8, 8, 14, 0.96) 100%); border-radius: 22px; padding: 24px 18px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.05); position: relative; overflow: hidden; }
-        .promote-card h3 { font-size: 0.92rem; font-weight: 800; background: var(--gold-shimmer); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShimmer 3.5s linear infinite; }
-        .promote-card p { font-size: 0.75rem; color: var(--text-gray); text-transform: none; line-height: 1.5; }
+        /* 3-Column Balanced Responsive Promote Grid */
+        .promote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; width: 100%; margin-bottom: 16px; }
+        .promote-card { background: linear-gradient(145deg, rgba(16, 16, 26, 0.92) 0%, rgba(8, 8, 14, 0.96) 100%); border-radius: 22px; padding: 26px 20px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.05); position: relative; overflow: hidden; }
+        .promote-card h3 { font-size: 0.96rem; font-weight: 800; letter-spacing: 0.5px; background: var(--gold-shimmer); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShimmer 3.5s linear infinite; }
+        .promote-card p { font-size: 0.76rem; color: var(--text-gray); text-transform: none; line-height: 1.55; margin-top: 8px; }
         .link-copy-box { display: flex; align-items: center; background: #ffffff; border-radius: 14px; padding: 7px 12px; gap: 10px; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.9); width: 100%; transition: box-shadow 0.25s ease; }
         .link-copy-box:focus-within { box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.55), 0 10px 24px rgba(0, 0, 0, 0.5); }
         .link-copy-input { flex: 1; min-width: 0; width: 100%; background: #ffffff !important; color: #050508 !important; font-size: 0.8rem; font-weight: 600; font-family: var(--font-main); outline: none; text-transform: none; padding: 8px 4px; cursor: text; letter-spacing: 0.1px; }
@@ -99,7 +100,7 @@
         .btn-copy-inline:hover { background: rgba(255, 42, 133, 0.08); color: #ff006e; }
         .btn-copy-inline:active { transform: scale(0.94); }
         .btn-copy-inline.copied { background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
-        .btn-visit-home { background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(212, 175, 55, 0.09) 100%); color: #fcf6ba; padding: 13px 16px; border-radius: 14px; font-weight: 700; font-size: 0.76rem; letter-spacing: 0.5px; cursor: pointer; text-transform: uppercase; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; width: 100%; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.08); transition: transform 0.2s ease, background 0.25s ease, color 0.25s ease; }
+        .btn-visit-home { background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(212, 175, 55, 0.09) 100%); color: #fcf6ba; padding: 13px 16px; border-radius: 14px; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.5px; cursor: pointer; text-transform: uppercase; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; width: 100%; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.08); transition: transform 0.2s ease, background 0.25s ease, color 0.25s ease; }
         .btn-visit-home:hover { background: linear-gradient(135deg, rgba(212, 175, 55, 0.18) 0%, rgba(255, 255, 255, 0.1) 100%); color: #ffffff; transform: translateY(-1px); }
 
         .table-responsive { width: 100%; overflow-x: auto; }
@@ -118,11 +119,11 @@
         .nav-item i { font-size: 1.25rem; margin-bottom: 3px; }
         .nav-item span { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.4px; }
         .nav-item.active i, .nav-item.active span { background: var(--pink-solid) !important; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; animation: none; }
-        @media (max-width: 900px) {
+        @media (max-width: 960px) {
             .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-            .promote-grid { grid-template-columns: 1fr; gap: 14px; }
+            .promote-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
         }
-        @media (max-width: 600px) {
+        @media (max-width: 640px) {
             body { padding: 20px 14px 95px 14px; justify-content: center; }
             .dashboard-header { margin-bottom: 18px; }
             .header-logo-img { width: 68px; height: 68px; }
@@ -134,8 +135,9 @@
             .form-group label { font-size: 0.7rem; }
             .form-control, .form-select { padding: 14px 14px; font-size: 0.86rem; }
             .btn-gold { padding: 14px 16px; font-size: 0.82rem; }
-            .promote-card { padding: 20px 15px; }
-            .link-copy-input { font-size: 0.74rem; }
+            .promote-grid { grid-template-columns: 1fr; gap: 14px; }
+            .promote-card { padding: 22px 16px; }
+            .link-copy-input { font-size: 0.75rem; }
         }
     </style>
 </head>
@@ -279,13 +281,13 @@
             </section>
         </div>
 
-        <!-- STEP 4: PROMOTE -->
+        <!-- STEP 4: PROMOTE (CLEAN 3-CARD DYNAMIC LAYOUT) -->
         <div id="view-promote" class="app-view">
             <div class="promote-grid">
                 <div class="promote-card shimmer-surface">
                     <div>
-                        <h3>RETAIL STORE (MIN 3% · SELLER %)</h3>
-                        <p style="margin-top: 8px;">Seller-defined product commission applies automatically (minimum 3% floor).</p>
+                        <h3>RETAIL STORE</h3>
+                        <p>Dynamic seller commission applies automatically for every product.</p>
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
                         <div class="link-copy-box">
@@ -298,8 +300,8 @@
 
                 <div class="promote-card shimmer-surface">
                     <div>
-                        <h3>WHOLESALE STORE (MIN 1% · SELLER %)</h3>
-                        <p style="margin-top: 8px;">Bulk wholesale commission follows seller-set % (minimum 1% floor).</p>
+                        <h3>WHOLESALE STORE</h3>
+                        <p>Dynamic seller commission applies automatically for bulk orders.</p>
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
                         <div class="link-copy-box">
@@ -312,8 +314,8 @@
 
                 <div class="promote-card shimmer-surface">
                     <div>
-                        <h3>BUSINESS PROBLEM SOLVING (SELLER %)</h3>
-                        <p style="margin-top: 8px;">Dynamic commission set per service/package is counted automatically.</p>
+                        <h3>BUSINESS PROBLEM SOLVING</h3>
+                        <p>Dynamic commission set per service/package is counted automatically.</p>
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
                         <div class="link-copy-box">
@@ -321,20 +323,6 @@
                             <button type="button" class="btn-copy-inline" id="copyBtnBusiness" onclick="copyInlineAffiliateLink('linkInputBusiness', 'copyBtnBusiness', event)">COPY</button>
                         </div>
                         <a id="visitBtnBusiness" href="https://rorraxy.com/bs" target="_blank" rel="noopener noreferrer" class="btn-visit-home"><i class="fa-solid fa-house"></i> VISIT HOME</a>
-                    </div>
-                </div>
-
-                <div class="promote-card shimmer-surface">
-                    <div>
-                        <h3>COURSES &amp; OTHER PAGES (SELLER %)</h3>
-                        <p style="margin-top: 8px;">Commissions from courses and other affiliate-enabled pages merge here.</p>
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
-                        <div class="link-copy-box">
-                            <input type="text" class="link-copy-input" id="linkInputCourses" readonly aria-label="Courses Affiliate Link">
-                            <button type="button" class="btn-copy-inline" id="copyBtnCourses" onclick="copyInlineAffiliateLink('linkInputCourses', 'copyBtnCourses', event)">COPY</button>
-                        </div>
-                        <a id="visitBtnCourses" href="https://rorraxy.com/courses.html" target="_blank" rel="noopener noreferrer" class="btn-visit-home"><i class="fa-solid fa-house"></i> VISIT COURSES</a>
                     </div>
                 </div>
             </div>
@@ -434,13 +422,6 @@
 
     <script>
         const BDT_RATE_FALLBACK = 120;
-        const COMMISSION_FLOORS = {
-            retail: 3,
-            wholesale: 1,
-            business: 0,
-            courses: 0,
-            other: 0
-        };
 
         const chartInstances = {};
         let currentUserEmail = localStorage.getItem('rorraxy_affiliate_email') || '';
@@ -462,12 +443,11 @@
             return 0;
         }
 
-        function normalizePlatformCommission(platformName, sellerPct) {
-            const key = String(platformName || 'other').toLowerCase().trim();
-            const floor = COMMISSION_FLOORS[key] ?? 0;
+        // Completely dynamic seller commission (no hard floor or ceiling limits)
+        function normalizeDynamicCommission(sellerPct) {
             const parsed = parseFloat(sellerPct);
-            if (!Number.isFinite(parsed) || parsed <= 0) return floor;
-            return Math.max(floor, Math.min(80, parsed));
+            if (!Number.isFinite(parsed) || parsed < 0) return 0;
+            return parsed;
         }
 
         const ALL_COUNTRIES = [
@@ -536,27 +516,24 @@
             return localStorage.getItem('rorraxy_affiliate_verified') === 'true' && localStorage.getItem('rorraxy_affiliate_info_completed') === 'true';
         }
 
-        function buildTrackingUrl(baseUrl, minFloorPct, platformName) {
+        function buildTrackingUrl(baseUrl, platformName) {
             const trackingId = currentUniqueId || localStorage.getItem('rorraxy_unique_aff_id') || currentUserEmail || 'rorraxy_partner';
             const url = new URL(baseUrl);
             url.searchParams.set('ref', trackingId);
-            url.searchParams.set('min_rate', minFloorPct);
             url.searchParams.set('commission_mode', 'seller_dynamic');
             url.searchParams.set('platform', platformName);
             return url.toString();
         }
 
         function populatePromoteLinks() {
-            const retailUrl = buildTrackingUrl('https://rorraxy.com', COMMISSION_FLOORS.retail, 'retail');
-            const wholesaleUrl = buildTrackingUrl('https://rorraxy.com/wholesale', COMMISSION_FLOORS.wholesale, 'wholesale');
-            const bsUrl = buildTrackingUrl('https://rorraxy.com/bs', COMMISSION_FLOORS.business, 'business');
-            const coursesUrl = buildTrackingUrl('https://rorraxy.com/courses.html', COMMISSION_FLOORS.courses, 'courses');
+            const retailUrl = buildTrackingUrl('https://rorraxy.com', 'retail');
+            const wholesaleUrl = buildTrackingUrl('https://rorraxy.com/wholesale', 'wholesale');
+            const bsUrl = buildTrackingUrl('https://rorraxy.com/bs', 'business');
 
             const map = [
                 ['linkInputRetail', 'visitBtnRetail', retailUrl],
                 ['linkInputWholesale', 'visitBtnWholesale', wholesaleUrl],
-                ['linkInputBusiness', 'visitBtnBusiness', bsUrl],
-                ['linkInputCourses', 'visitBtnCourses', coursesUrl]
+                ['linkInputBusiness', 'visitBtnBusiness', bsUrl]
             ];
             map.forEach(([inpId, visId, href]) => {
                 const inp = document.getElementById(inpId);
@@ -775,7 +752,7 @@
                     tbody.innerHTML = '';
                     result.data.forEach(item => {
                         const platform = item.platform_name || item.platform || 'Retail';
-                        const appliedRate = normalizePlatformCommission(platform, item.commission_rate ?? item.affiliate_percent);
+                        const appliedRate = normalizeDynamicCommission(item.commission_rate ?? item.affiliate_percent);
                         const commBDT = resolveCommissionBDT(item.commission_amount_bdt ?? item.commission_amount, item.commission_amount_usd);
                         const tr = document.createElement('tr');
                         tr.innerHTML = `
